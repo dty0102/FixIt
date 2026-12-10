@@ -40,6 +40,7 @@ describe("caseFromDraft", () => {
     expect(item.deadline).toMatchObject({ issue: "mold", emergency: false, isFallback: true });
     expect(new Date(item.deadline.dueAt).getDate()).toBe(15);
     expect(item.photos).toEqual(["file:///cache/a.jpg"]);
+    expect(item.problemStarted).toBe("in early November");
   });
 
   it("needs written notice first", () => {
@@ -75,6 +76,18 @@ describe("status", () => {
     expect(filed.status).toBe("filed");
     expect(filed.filings).toEqual([{ filedOn: "2026-12-20" }]);
     expect(filed.updatedAt).toBe(now.toISOString());
+  });
+
+  it("records the office and reference number", () => {
+    const now = new Date(2026, 11, 20);
+    const filed = markFiled(startFiling(saved(), now), now, {
+      channelId: "nj-dca-bhi",
+      submitType: "email",
+      reference: "  BHI-1234 ",
+    });
+    expect(filed.filings).toEqual([
+      { filedOn: "2026-12-20", channelId: "nj-dca-bhi", submitType: "email", reference: "BHI-1234" },
+    ]);
   });
 
   it("records when it was fixed", () => {

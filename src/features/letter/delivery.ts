@@ -1,7 +1,7 @@
-import * as MailComposer from "expo-mail-composer";
 import * as Print from "expo-print";
 import * as Sharing from "expo-sharing";
-import { Linking } from "react-native";
+
+import { composeEmail, type EmailOutcome } from "@/shared/email";
 
 import { letterToHtml, letterToText } from "./content";
 import type { Letter } from "./types";
@@ -14,33 +14,16 @@ export async function createLetterPdf(letter: Letter, version: "email" | "print"
   return uri;
 }
 
-export type EmailOutcome = "sent" | "saved" | "cancelled" | "undetermined" | "mailto";
+export type { EmailOutcome } from "@/shared/email";
 
-/**
- * Opens the phone's mail app with the letter in the body and as a PDF attachment.
- * Without a mail account (e.g. iPhone Mail not signed in), falls back to a mailto: link,
- * which can't carry attachments.
- */
-export async function emailLetter(options: {
-  to: string;
-  letter: Letter;
-  attachments: string[];
-}): Promise<EmailOutcome> {
-  const body = letterToText(options.letter);
-  if (await MailComposer.isAvailableAsync()) {
-    const result = await MailComposer.composeAsync({
-      recipients: [options.to],
-      subject: options.letter.subject,
-      body,
-      attachments: options.attachments,
-    });
-    return result.status;
-  }
-  const url =
-    `mailto:${encodeURIComponent(options.to)}` +
-    `?subject=${encodeURIComponent(options.letter.subject)}&body=${encodeURIComponent(body)}`;
-  await Linking.openURL(url);
-  return "mailto";
+/** Emails the letter: in the body, and as a PDF attachment when there is one. */
+export function emailLetter(options: { to: string; letter: Letter; attachments: string[] }): Promise<EmailOutcome> {
+  return composeEmail({
+    to: options.to,
+    subject: options.letter.subject,
+    body: letterToText(options.letter),
+    attachments: options.attachments,
+  });
 }
 
 /** Opens the share sheet for the PDF, so the renter can print it, save it or send it to a print shop. */

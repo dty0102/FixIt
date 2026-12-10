@@ -9,13 +9,17 @@ export function formatLetterDate(date: Date): string {
   return new Intl.DateTimeFormat("en-US", { year: "numeric", month: "long", day: "numeric" }).format(date);
 }
 
-function addressWithUnit(input: LetterInput): string {
-  if (!input.unit) {
-    return input.addressLine;
+/** "280 Grove St, Jersey City, NJ 07302" + "4B" → "280 Grove St, Apt 4B, Jersey City, NJ 07302". */
+export function formatUnit(unit: string): string {
+  return /^(apt|unit|#|suite|fl)/i.test(unit.trim()) ? unit.trim() : `Apt ${unit.trim()}`;
+}
+
+export function addressWithUnit(addressLine: string, unit?: string): string {
+  if (!unit?.trim()) {
+    return addressLine;
   }
-  const [street, ...rest] = input.addressLine.split(", ");
-  const unit = /^(apt|unit|#|suite|fl)/i.test(input.unit) ? input.unit : `Apt ${input.unit}`;
-  return [`${street}, ${unit}`, ...rest].join(", ");
+  const [street, ...rest] = addressLine.split(", ");
+  return [`${street}, ${formatUnit(unit)}`, ...rest].join(", ");
 }
 
 function deadlineSentence(input: LetterInput): string | undefined {
@@ -39,7 +43,7 @@ function deadlineSentence(input: LetterInput): string | undefined {
 }
 
 export function buildLetter(input: LetterInput): Letter {
-  const address = addressWithUnit(input);
+  const address = addressWithUnit(input.addressLine, input.unit);
   const firstIssue = input.issues[0]?.label.toLowerCase() ?? "repairs";
   const more = input.issues.length > 1 ? ` and ${input.issues.length - 1} more` : "";
 

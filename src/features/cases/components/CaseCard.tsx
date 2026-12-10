@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { issueIcon } from "@/features/intake/issueIcons";
 import { localize, type RulesBundle } from "@/features/routing";
 import { formatDate } from "@/shared/format";
+import { formatUnit } from "@/features/letter/content";
 import { colors, radii } from "@/shared/theme";
 
 import type { Case, CaseStatus } from "../types";
@@ -40,7 +41,7 @@ export function CaseCard({ item, status, bundle, onPress }: CaseCardProps) {
           <Text style={styles.title}>{issuesText}</Text>
           <Text style={styles.muted} numberOfLines={1}>
             {item.address.line}
-            {item.address.unit ? `, ${item.address.unit}` : ""}
+            {item.address.unit ? `, ${formatUnit(item.address.unit)}` : ""}
           </Text>
         </View>
       </View>

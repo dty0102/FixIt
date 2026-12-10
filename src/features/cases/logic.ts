@@ -2,7 +2,7 @@ import { buildingFacts, summarizeIntake, toIsoDate } from "@/features/intake/log
 import type { IntakeDraft } from "@/features/intake/types";
 import type { RulesBundle } from "@/features/routing";
 
-import type { Case, CaseStatus } from "./types";
+import type { Case, CaseStatus, Filing } from "./types";
 
 export function newCaseId(now: Date = new Date()): string {
   return `${now.getTime().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
@@ -30,6 +30,7 @@ export function caseFromDraft(bundle: RulesBundle, draft: IntakeDraft, now: Date
     building: buildingFacts(draft),
     issues: draft.issues,
     description: draft.description,
+    problemStarted: draft.problemStarted.trim() || undefined,
     photos: draft.photos,
     renter: draft.renter,
     landlordContact: draft.landlordContact,
@@ -80,8 +81,16 @@ export function stopFiling(item: Case, now: Date): Case {
   return touch(item, now, { status: "waiting" });
 }
 
-export function markFiled(item: Case, now: Date): Case {
-  return touch(item, now, { status: "filed", filings: [...item.filings, { filedOn: toIsoDate(now) }] });
+export function markFiled(item: Case, now: Date, details: Omit<Filing, "filedOn"> = {}): Case {
+  const filing: Filing = { filedOn: toIsoDate(now) };
+  if (details.channelId) {
+    filing.channelId = details.channelId;
+    filing.submitType = details.submitType;
+  }
+  if (details.reference?.trim()) {
+    filing.reference = details.reference.trim();
+  }
+  return touch(item, now, { status: "filed", filings: [...item.filings, filing] });
 }
 
 const ORDER: Record<CaseStatus, number> = { due: 0, filing: 1, waiting: 2, filed: 3, fixed: 4 };

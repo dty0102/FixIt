@@ -14,4 +14,4 @@ export {
   type RulesLoaderDeps,
   type RulesSource,
 } from "./loadRules";
-export { localize } from "./localize";
+export { issueDetail, localize } from "./localize";

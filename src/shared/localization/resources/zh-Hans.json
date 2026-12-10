@@ -233,9 +233,7 @@
     "dueBody": "期限是 {{date}}。房东完成维修了吗？",
     "fixedYes": "是，已修好",
     "fixedNo": "没有修好",
-    "filingTitle": "在哪里投诉",
-    "filingBody": "请向以下任一部门投诉。准备好您的信件、照片和送达证明。",
-    "handoffSoon": "撰写邮件、填写表格或打电话的帮助将在下次更新中提供。",
+    "filingBody": "选择一个部门，我们会为您准备好邮件、表格或电话。",
     "markFiled": "我已投诉",
     "notNow": "暂不",
     "filedBody": "您已于 {{date}} 投诉。如果维修完成，请将案件标记为已修好。",
@@ -259,6 +257,90 @@
     "deleteTitle": "删除这个案件？",
     "deleteBody": "这会从手机上删除该案件、照片和提醒。",
     "deleteConfirm": "删除",
-    "cancel": "取消"
+    "cancel": "取消",
+    "seeWhereToFile": "查看在哪里投诉",
+    "eventFiledWith": "已于 {{date}} 向 {{agency}} 投诉",
+    "reference": "参考号：{{reference}}"
+  },
+  "file": {
+    "headerTitle": "在哪里投诉",
+    "title": "您可以在这里投诉",
+    "subtitle": "从第一个开始。我们会帮您准备好资料，由您自己发送、提交或拨打。",
+    "writeEmail": "写邮件",
+    "openForm": "打开表格",
+    "call": "拨打 {{phone}}",
+    "callTty": "TTY {{phone}}",
+    "seeScript": "电话里怎么说",
+    "prepareTitle": "需要准备的东西",
+    "filedOtherWay": "我用其他方式投诉了"
+  },
+  "fileEmail": {
+    "headerTitle": "给政府部门发邮件",
+    "title": "您的投诉邮件",
+    "subtitle": "邮件用英文书写，方便部门阅读。请检查后从您的邮件应用发送。",
+    "to": "收件人",
+    "subject": "主题",
+    "attachmentsTitle": "附件",
+    "attachLetter": "您给房东的信（PDF）",
+    "attachPhotos": "{{count}} 张问题照片",
+    "attachProof": "{{count}} 张送达证明照片",
+    "noAttachments": "没有附件。您可以在邮件应用中添加照片。",
+    "send": "打开邮件应用"
+  },
+  "webform": {
+    "back": "返回",
+    "filed": "我已提交",
+    "copyTitle": "复制您的信息",
+    "hideDetails": "隐藏",
+    "copyHint": "点按一行即可复制，然后粘贴到表格中。",
+    "privacy": "我们不会替您填写或提交任何内容，也不会保存您在此网站输入的任何信息。",
+    "openInBrowser": "在浏览器中打开表格",
+    "loadError": "页面无法加载。请检查网络，或在浏览器中打开。"
+  },
+  "call": {
+    "headerTitle": "打电话",
+    "title": "致电 {{agency}}",
+    "noNumber": "我们还没有这个部门的电话。请上网搜索或询问您的市政厅。",
+    "scriptTitle": "怎么说",
+    "scriptHintTranslated": "请读英文句子。下面的翻译供您参考。",
+    "askForLanguage": "该部门提供{{language}}服务。您可以在开始时提出。",
+    "askInterpreter": "请询问是否有翻译。",
+    "writeDown": "请记下他们给您的投诉编号或参考号。"
+  },
+  "callScript": {
+    "intro": "您好，我打电话是想就我公寓的维修问题提出住房投诉。",
+    "address": "我的地址是 {{address}}。",
+    "problems": "问题是：{{problems}}。",
+    "notice": "我于 {{noticeDate}} 书面通知了房东。维修应在 {{dueDate}} 前完成，但至今没有修。",
+    "evidence": "我有照片和信件副本。",
+    "evidenceLetter": "我有发给房东的信件副本。",
+    "ask": "可以给我一个投诉编号或参考号吗？"
+  },
+  "filed": {
+    "headerTitle": "已投诉",
+    "title": "您已提交投诉",
+    "subtitle": "我们会把它保存在您的案件中。",
+    "titleWith": "已向 {{agency}} 投诉",
+    "referenceLabel": "投诉编号或参考号（选填）",
+    "referenceHint": "跟进时会用到。",
+    "save": "保存"
+  },
+  "handoffField": {
+    "address": "街道地址",
+    "unit": "门牌号",
+    "city": "城市",
+    "zip": "邮编",
+    "fullAddress": "完整地址",
+    "problems": "问题",
+    "description": "描述",
+    "started": "开始时间",
+    "landlord": "房东",
+    "notice": "通知房东",
+    "deadline": "维修期限",
+    "name": "您的姓名",
+    "phone": "电话",
+    "email": "电子邮件",
+    "copied": "已复制",
+    "copyLabel": "复制{{label}}"
   }
 }

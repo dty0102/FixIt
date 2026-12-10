@@ -37,6 +37,11 @@ function RootNavigator() {
         <Stack.Screen name="intake" options={{ headerShown: false }} />
         <Stack.Screen name="emergency" options={{ title: t("emergencyHelp.title") }} />
         <Stack.Screen name="case/[caseId]" options={{ title: t("caseDetail.headerTitle") }} />
+        <Stack.Screen name="file/[caseId]/index" options={{ title: t("file.headerTitle") }} />
+        <Stack.Screen name="file/[caseId]/email" options={{ title: t("fileEmail.headerTitle") }} />
+        <Stack.Screen name="file/[caseId]/webform" options={{ title: "" }} />
+        <Stack.Screen name="file/[caseId]/call" options={{ title: t("call.headerTitle") }} />
+        <Stack.Screen name="file/[caseId]/done" options={{ title: t("filed.headerTitle") }} />
       </Stack>
     </>
   );

@@ -233,9 +233,7 @@
     "dueBody": "El plazo era el {{date}}. ¿El dueño hizo las reparaciones?",
     "fixedYes": "Sí, está arreglado",
     "fixedNo": "No, no está arreglado",
-    "filingTitle": "Dónde presentar la queja",
-    "filingBody": "Presente su queja en uno de estos lugares. Tenga a mano su carta, fotos y prueba de entrega.",
-    "handoffSoon": "La ayuda para escribir el correo, llenar el formulario o hacer la llamada llegará en la próxima actualización.",
+    "filingBody": "Elija una oficina y le prepararemos el correo, el formulario o la llamada.",
     "markFiled": "Ya la presenté",
     "notNow": "Ahora no",
     "filedBody": "Presentó una queja el {{date}}. Si hacen las reparaciones, marque el caso como arreglado.",
@@ -259,6 +257,90 @@
     "deleteTitle": "¿Borrar este caso?",
     "deleteBody": "Esto borra el caso, sus fotos y su recordatorio de este teléfono.",
     "deleteConfirm": "Borrar",
-    "cancel": "Cancelar"
+    "cancel": "Cancelar",
+    "seeWhereToFile": "Ver dónde presentar",
+    "eventFiledWith": "Queja presentada ante {{agency}} el {{date}}",
+    "reference": "Número de referencia: {{reference}}"
+  },
+  "file": {
+    "headerTitle": "Dónde presentar",
+    "title": "Aquí puede presentar su queja",
+    "subtitle": "Empiece por la primera. Prepararemos sus datos; usted envía, presenta o llama.",
+    "writeEmail": "Escribir el correo",
+    "openForm": "Abrir el formulario",
+    "call": "Llamar al {{phone}}",
+    "callTty": "TTY {{phone}}",
+    "seeScript": "Qué decir por teléfono",
+    "prepareTitle": "Qué tener a mano",
+    "filedOtherWay": "La presenté de otra forma"
+  },
+  "fileEmail": {
+    "headerTitle": "Correo a la agencia",
+    "title": "Su correo de queja",
+    "subtitle": "Está en inglés para que la oficina pueda leerlo. Revíselo y envíelo desde su aplicación de correo.",
+    "to": "Para",
+    "subject": "Asunto",
+    "attachmentsTitle": "Adjuntos",
+    "attachLetter": "Su carta al dueño (PDF)",
+    "attachPhotos": "{{count}} fotos del problema",
+    "attachProof": "{{count}} fotos de prueba de entrega",
+    "noAttachments": "Sin adjuntos. Puede agregar fotos en su aplicación de correo.",
+    "send": "Abrir mi correo"
+  },
+  "webform": {
+    "back": "Atrás",
+    "filed": "Ya la presenté",
+    "copyTitle": "Copiar sus datos",
+    "hideDetails": "Ocultar",
+    "copyHint": "Toque una línea para copiarla y péguela en el formulario.",
+    "privacy": "No llenamos ni enviamos nada por usted, y no guardamos nada de lo que escriba en este sitio.",
+    "openInBrowser": "Abrir el formulario en su navegador",
+    "loadError": "La página no cargó. Revise su conexión o ábrala en su navegador."
+  },
+  "call": {
+    "headerTitle": "Llamar",
+    "title": "Llamar a {{agency}}",
+    "noNumber": "Aún no tenemos el número de esta oficina. Búsquelo en internet o pregunte en su municipio.",
+    "scriptTitle": "Qué decir",
+    "scriptHintTranslated": "Lea las líneas en inglés. La traducción de abajo es para usted.",
+    "askForLanguage": "Esta oficina ofrece ayuda en {{language}}. Puede pedirla al comenzar.",
+    "askInterpreter": "Pregunte si hay un intérprete disponible.",
+    "writeDown": "Anote el número de queja o de referencia que le den."
+  },
+  "callScript": {
+    "intro": "Hola, llamo para presentar una queja de vivienda por reparaciones en mi apartamento.",
+    "address": "Mi dirección es {{address}}.",
+    "problems": "Los problemas son: {{problems}}.",
+    "notice": "Le avisé al dueño por escrito el {{noticeDate}}. Las reparaciones debían hacerse antes del {{dueDate}} y no se han hecho.",
+    "evidence": "Tengo fotos y una copia de mi carta.",
+    "evidenceLetter": "Tengo una copia de lo que le envié al dueño.",
+    "ask": "¿Me puede dar un número de queja o de referencia?"
+  },
+  "filed": {
+    "headerTitle": "La presentó",
+    "title": "Presentó una queja",
+    "subtitle": "La guardaremos con su caso.",
+    "titleWith": "Presentada ante {{agency}}",
+    "referenceLabel": "Número de queja o referencia (opcional)",
+    "referenceHint": "Lo necesitará si hace seguimiento.",
+    "save": "Guardar"
+  },
+  "handoffField": {
+    "address": "Dirección",
+    "unit": "Apartamento",
+    "city": "Ciudad",
+    "zip": "Código postal",
+    "fullAddress": "Dirección completa",
+    "problems": "Problemas",
+    "description": "Descripción",
+    "started": "Cuándo empezó",
+    "landlord": "Dueño",
+    "notice": "Aviso al dueño",
+    "deadline": "Plazo de reparación",
+    "name": "Su nombre",
+    "phone": "Teléfono",
+    "email": "Correo electrónico",
+    "copied": "Copiado",
+    "copyLabel": "Copiar {{label}}"
   }
 }

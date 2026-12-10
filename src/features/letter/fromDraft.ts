@@ -1,6 +1,7 @@
 import { buildingFacts, chainFor, summarizeIntake, urgentIssues } from "@/features/intake/logic";
 import type { IntakeDraft } from "@/features/intake/types";
 import {
+  issueDetail,
   localize,
   resolveDeadline,
   type DeadlineRule,
@@ -43,14 +44,9 @@ export function letterInputFromDraft(bundle: RulesBundle, draft: IntakeDraft, to
 
   const issues = draft.issues.map((selected) => {
     const issue = bundle.issues.find((i) => i.id === selected.id);
-    const details = (issue?.followUps ?? []).flatMap((f) => {
-      const option = f.options.find((o) => o.id === selected.followUps[f.id]);
-      // Yes/no answers ("Does a child under 6 live here?") read badly alone; keep the questions out.
-      return option && !["yes", "no"].includes(option.id) ? [localize(option.label, "en")] : [];
-    });
     return {
       label: issue ? localize(issue.label, "en") : selected.id,
-      detail: details.join("; ") || undefined,
+      detail: issueDetail(bundle, selected, "en"),
       urgent: urgent.has(selected.id),
     };
   });

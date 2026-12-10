@@ -233,9 +233,7 @@
     "dueBody": "The deadline was {{date}}. Did your landlord make the repairs?",
     "fixedYes": "Yes, it's fixed",
     "fixedNo": "No, not fixed",
-    "filingTitle": "Where to file",
-    "filingBody": "File with one of these. Have your letter, photos and proof of delivery ready.",
-    "handoffSoon": "Help writing the email, filling in the form or making the call comes in the next update.",
+    "filingBody": "Pick an office and we'll get the email, form or call ready.",
     "markFiled": "I filed it",
     "notNow": "Not now",
     "filedBody": "You filed a complaint on {{date}}. If the repairs get made, mark the case as fixed.",
@@ -259,6 +257,90 @@
     "deleteTitle": "Delete this case?",
     "deleteBody": "This removes the case, its photos and its reminder from this phone.",
     "deleteConfirm": "Delete",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "seeWhereToFile": "See where to file",
+    "eventFiledWith": "Complaint filed with {{agency}} {{date}}",
+    "reference": "Reference number: {{reference}}"
+  },
+  "file": {
+    "headerTitle": "Where to file",
+    "title": "Here's where to file",
+    "subtitle": "Start with the first one. We'll get your details ready; you send, submit or call yourself.",
+    "writeEmail": "Write the email",
+    "openForm": "Open the form",
+    "call": "Call {{phone}}",
+    "callTty": "TTY {{phone}}",
+    "seeScript": "What to say on the phone",
+    "prepareTitle": "What to have ready",
+    "filedOtherWay": "I filed it another way"
+  },
+  "fileEmail": {
+    "headerTitle": "Email the agency",
+    "title": "Your complaint email",
+    "subtitle": "It's in English so the office can read it. Check it, then send it from your mail app.",
+    "to": "To",
+    "subject": "Subject",
+    "attachmentsTitle": "Attached",
+    "attachLetter": "Your letter to the landlord (PDF)",
+    "attachPhotos": "{{count}} photos of the problem",
+    "attachProof": "{{count}} proof of delivery photos",
+    "noAttachments": "No attachments. You can add photos in your mail app.",
+    "send": "Open my mail app"
+  },
+  "webform": {
+    "back": "Back",
+    "filed": "I filed it",
+    "copyTitle": "Copy your details",
+    "hideDetails": "Hide",
+    "copyHint": "Tap a line to copy it, then paste it into the form.",
+    "privacy": "Nothing is filled in or sent for you, and we don't save anything you type on this site.",
+    "openInBrowser": "Open the form in your browser",
+    "loadError": "The page didn't load. Check your connection, or open it in your browser."
+  },
+  "call": {
+    "headerTitle": "Call",
+    "title": "Call {{agency}}",
+    "noNumber": "We don't have this office's number yet. Search for it online or ask your town hall.",
+    "scriptTitle": "What to say",
+    "scriptHintTranslated": "Read the English lines. The translation underneath is for you.",
+    "askForLanguage": "This office offers help in {{language}}. You can ask for it at the start.",
+    "askInterpreter": "Ask if an interpreter is available.",
+    "writeDown": "Write down the complaint or reference number they give you."
+  },
+  "callScript": {
+    "intro": "Hello, I'm calling to file a housing complaint about repairs in my apartment.",
+    "address": "My address is {{address}}.",
+    "problems": "The problems are: {{problems}}.",
+    "notice": "I told my landlord in writing on {{noticeDate}}. The repairs were due by {{dueDate}} and haven't been made.",
+    "evidence": "I have photos and a copy of my letter.",
+    "evidenceLetter": "I have a copy of what I sent my landlord.",
+    "ask": "Can I get a complaint or reference number?"
+  },
+  "filed": {
+    "headerTitle": "You filed it",
+    "title": "You filed a complaint",
+    "subtitle": "We'll keep it with your case.",
+    "titleWith": "Filed with {{agency}}",
+    "referenceLabel": "Complaint or reference number (optional)",
+    "referenceHint": "You'll need it if you follow up.",
+    "save": "Save"
+  },
+  "handoffField": {
+    "address": "Street address",
+    "unit": "Apartment",
+    "city": "City",
+    "zip": "ZIP code",
+    "fullAddress": "Full address",
+    "problems": "Problems",
+    "description": "Description",
+    "started": "When it started",
+    "landlord": "Landlord",
+    "notice": "Landlord notified",
+    "deadline": "Repairs due by",
+    "name": "Your name",
+    "phone": "Phone",
+    "email": "Email",
+    "copied": "Copied",
+    "copyLabel": "Copy {{label}}"
   }
 }

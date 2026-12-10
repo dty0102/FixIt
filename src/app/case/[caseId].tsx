@@ -1,18 +1,19 @@
 import { Image } from "expo-image";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Alert, Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 
 import { StatusChip } from "@/features/cases/components/StatusChip";
 import { useCases } from "@/features/cases/CasesProvider";
-import { displayStatus, markFiled, markFixed, startFiling, stopFiling } from "@/features/cases/logic";
+import { displayStatus, markFixed, startFiling, stopFiling } from "@/features/cases/logic";
 import type { Case } from "@/features/cases/types";
-import { ChannelCard } from "@/features/handoff/components/ChannelCard";
+import { findCaseChannel } from "@/features/handoff/content";
 import { fromIsoDate } from "@/features/intake/logic";
 import { issueIcon } from "@/features/intake/issueIcons";
+import { formatUnit } from "@/features/letter/content";
 import { shareLetterPdf } from "@/features/letter/delivery";
-import { localize, resolveChannels } from "@/features/routing";
+import { localize } from "@/features/routing";
 import { useRules } from "@/features/rules/RulesProvider";
 import { AppButton } from "@/shared/components/AppButton";
 import { InfoBox } from "@/shared/components/InfoBox";
@@ -44,19 +45,6 @@ export default function CaseScreen() {
   const [busy, setBusy] = useState(false);
 
   const now = new Date();
-  const routing = useMemo(
-    () =>
-      item
-        ? resolveChannels(
-            bundle,
-            item.jurisdictionChain,
-            item.issues.map((i) => i.id),
-            item.building,
-          )
-        : null,
-    [bundle, item],
-  );
-
   if (!item) {
     return (
       <Screen withHeader>
@@ -77,6 +65,8 @@ export default function CaseScreen() {
       setBusy(false);
     }
   };
+
+  const openFiling = () => router.push({ pathname: "/file/[caseId]", params: { caseId: item.id } });
 
   const remove = async () => {
     const ok = await confirmDelete(
@@ -113,7 +103,7 @@ export default function CaseScreen() {
             <AppButton
               label={t("caseDetail.fixedNo")}
               disabled={busy}
-              onPress={() => void change(startFiling(item, new Date()))}
+              onPress={() => void change(startFiling(item, new Date())).then(openFiling)}
             />
             <AppButton
               label={t("caseDetail.fixedYes")}
@@ -126,11 +116,7 @@ export default function CaseScreen() {
       case "filing":
         return (
           <>
-            <AppButton
-              label={t("caseDetail.markFiled")}
-              disabled={busy}
-              onPress={() => void change(markFiled(item, new Date()))}
-            />
+            <AppButton label={t("caseDetail.seeWhereToFile")} disabled={busy} onPress={openFiling} />
             <AppButton
               label={t("caseDetail.notNow")}
               variant="secondary"
@@ -153,7 +139,6 @@ export default function CaseScreen() {
     }
   })();
 
-  const [primary, ...others] = routing?.matches ?? [];
   const lastFiling = item.filings[item.filings.length - 1];
 
   return (
@@ -165,7 +150,7 @@ export default function CaseScreen() {
         </Text>
         <Text style={styles.muted}>
           {item.address.line}
-          {item.address.unit ? `, ${item.address.unit}` : ""}
+          {item.address.unit ? `, ${formatUnit(item.address.unit)}` : ""}
         </Text>
       </View>
 
@@ -188,25 +173,7 @@ export default function CaseScreen() {
         <InfoBox>{t("caseDetail.fixedBody", { date: date(item.fixedOn) })}</InfoBox>
       ) : null}
 
-      {status === "filing" ? (
-        <View style={styles.section}>
-          <Text style={styles.heading} accessibilityRole="header">
-            {t("caseDetail.filingTitle")}
-          </Text>
-          <Text style={styles.text}>{t("caseDetail.filingBody")}</Text>
-          {primary ? (
-            <>
-              <ChannelCard match={primary} bundle={bundle} primary />
-              {others.map((match) => (
-                <ChannelCard key={match.channel.id} match={match} bundle={bundle} />
-              ))}
-            </>
-          ) : (
-            <InfoBox title={t("summary.fallbackTitle")}>{t("summary.fallbackBody")}</InfoBox>
-          )}
-          <Text style={styles.muted}>{t("caseDetail.handoffSoon")}</Text>
-        </View>
-      ) : null}
+      {status === "filing" ? <InfoBox title={t("file.title")}>{t("caseDetail.filingBody")}</InfoBox> : null}
 
       <View style={styles.section}>
         <Text style={styles.heading} accessibilityRole="header">
@@ -222,9 +189,21 @@ export default function CaseScreen() {
           detail={t(item.deadline.isFallback ? "caseDetail.deadlineGuideline" : "caseDetail.deadlineLegal")}
           done={now >= dueAt}
         />
-        {item.filings.map((filing, index) => (
-          <TimelineItem key={index} text={t("caseDetail.eventFiled", { date: date(filing.filedOn) })} done />
-        ))}
+        {item.filings.map((filing, index) => {
+          const office = findCaseChannel(bundle, item, filing.channelId);
+          return (
+            <TimelineItem
+              key={index}
+              text={
+                office
+                  ? t("caseDetail.eventFiledWith", { agency: office.agency, date: date(filing.filedOn) })
+                  : t("caseDetail.eventFiled", { date: date(filing.filedOn) })
+              }
+              detail={filing.reference ? t("caseDetail.reference", { reference: filing.reference }) : undefined}
+              done
+            />
+          );
+        })}
         {item.fixedOn ? <TimelineItem text={t("caseDetail.eventFixed", { date: date(item.fixedOn) })} done /> : null}
       </View>
 

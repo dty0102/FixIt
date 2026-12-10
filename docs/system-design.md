@@ -144,9 +144,11 @@ Non-emergency issues that are still urgent (no heat in winter, no water, sparkin
 | `/intake/deliver` | Send the letter | Email (mail app with the PDF and photos attached; asks "Did you send it?" when the result is unclear or it fell back to `mailto:`), print (PDF with a "Received by" block via the share sheet), or another way |
 | `/intake/proof?mode=print\|other` | Proof of delivery | Mailed or handed over (print), the date, proof photos, or "I don't have proof" (sets `noProof`) |
 | `/case/[caseId]` | Case detail | Status, timeline, deadline and its source, photos and proof, "Share the letter". Waiting: "It's fixed". Due: "Is it fixed?" (no → filing). Filing: where to file (channels recomputed from the saved chain, issues and building under the current rules) and "I filed it". Delete. Reminder taps open it |
-| `/file/[caseId]` | 6 · Here's where to file | Primary card plus secondary channels, disclaimer, legal-aid link |
-| `/file/[caseId]/webform` | WebView + copy panel | Never submits; no login storage |
-| `/file/[caseId]/call` | Call script | `tel:` button and a script built from the case |
+| `/file/[caseId]` | 6 · Here's where to file | Primary card plus secondary channels, each with its actions (email → "Write the email", web form → "Open the form", any phone → "Call"; no number → "What to say on the phone"), what to have ready, disclaimer. Legal-aid link deferred to M7 (needs verified contacts in the rules) |
+| `/file/[caseId]/email?channel=` | Agency email | English complaint email built from the case (problems, notice date and method, deadline), letter PDF + photos + proof attached; the renter sends it from their mail app |
+| `/file/[caseId]/webform?channel=` | WebView + copy panel | `incognito` WebView of the agency form; tap-to-copy rows (English values); never injects or submits; no login storage. Web preview: opens a new tab instead |
+| `/file/[caseId]/call?channel=` | Call script | `tel:` (and TTY) buttons; script read in English with the renter's language underneath; tip to ask for their language when the channel offers it, else an interpreter |
+| `/file/[caseId]/done?channel=` | "I filed it" | Optional reference number; stores `{filedOn, channelId, submitType, reference}` on the case |
 
 `intake/_layout.tsx` holds the in-memory `IntakeDraft`, including the letter screens, so the letter is built from the same draft and needs no case ID. The draft becomes a `Case` only when it's saved, after screen 5 (or after the letter is delivered).
 
@@ -285,7 +287,7 @@ type Case = {
   deadline?: { dueAt: string; ruleJurisdiction: string; isFallback: boolean; source: string | null };
   status: "draft" | "waiting" | "due" | "filing" | "filed" | "fixed";
   reminderId?: string;
-  filings: { channelId: string; submitType: string; filedOn: string }[];
+  filings: { filedOn: string; channelId?: string; submitType?: string; reference?: string }[];
 };
 ```
 

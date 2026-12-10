@@ -1,6 +1,6 @@
 import type { ConfirmedAddress } from "@/features/address";
 import type { NoticeMethod } from "@/features/intake/types";
-import type { BuildingFacts, IssueId, SelectedIssue } from "@/features/routing";
+import type { BuildingFacts, IssueId, SelectedIssue, SubmitType } from "@/features/routing";
 
 /** Stored status. "due" is never stored: it is a waiting case whose deadline has passed (see displayStatus). */
 export type StoredStatus = "waiting" | "filing" | "filed" | "fixed";
@@ -19,6 +19,8 @@ export type Case = {
   building: BuildingFacts;
   issues: SelectedIssue[];
   description: string;
+  /** Free text from the letter screen, e.g. "in early November". */
+  problemStarted?: string;
   /** File URIs in the case folder (or the picker URIs on web). */
   photos: string[];
   renter: { name: string; phone: string; email: string };
@@ -46,5 +48,15 @@ export type Case = {
   reminderId?: string;
   /** YYYY-MM-DD */
   fixedOn?: string;
-  filings: { filedOn: string }[];
+  filings: Filing[];
+};
+
+/** "I filed it". Channel and reference are optional (filed another way; cases saved before M6). */
+export type Filing = {
+  /** YYYY-MM-DD */
+  filedOn: string;
+  channelId?: string;
+  submitType?: SubmitType;
+  /** Complaint or reference number the agency gave. */
+  reference?: string;
 };

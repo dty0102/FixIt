@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 
@@ -10,10 +11,12 @@ type ChannelCardProps = {
   match: ChannelMatch;
   bundle: RulesBundle;
   primary?: boolean;
+  /** Hand-off buttons (screen 6). */
+  children?: ReactNode;
 };
 
-/** A filing channel: who, how to reach them, what happens next. Buttons come with the hand-off screen. */
-export function ChannelCard({ match, bundle, primary = false }: ChannelCardProps) {
+/** A filing channel: who, how to reach them, what happens next, and (on screen 6) what to do. */
+export function ChannelCard({ match, bundle, primary = false, children }: ChannelCardProps) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
   const { channel } = match;
@@ -51,6 +54,7 @@ export function ChannelCard({ match, bundle, primary = false }: ChannelCardProps
           {t("summary.lastChecked", { date: formatDate(fromIsoDate(channel.lastVerified), lang) })}
         </Text>
       )}
+      {children ? <View style={styles.actions}>{children}</View> : null}
     </View>
   );
 }
@@ -99,6 +103,10 @@ const styles = StyleSheet.create({
     fontSize: 13,
     lineHeight: 18,
     color: colors.muted,
+  },
+  actions: {
+    marginTop: 8,
+    gap: 8,
   },
   warning: {
     fontSize: 14,
