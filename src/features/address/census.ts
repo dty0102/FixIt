@@ -1,29 +1,17 @@
 import type { GeoCodes } from "@/features/routing";
 
+import { coordinatesUrl, onelineAddressUrl } from "./censusEndpoints";
+import { addressLookupUrl, coordinatesLookupUrl } from "./lookupUrls";
 import type { AddressCandidate } from "./types";
 
-/**
- * US Census Geocoder: free, no key, US addresses only.
- * Docs: https://geocoding.geo.census.gov/geocoder/Geocoding_Services_API.html
- * NJ municipalities come back as "County Subdivisions", which is what NJ routing needs.
- */
-const BASE = "https://geocoding.geo.census.gov/geocoder/geographies";
-const COMMON =
-  "benchmark=Public_AR_Current&vintage=Current_Current&layers=States,Counties,County+Subdivisions&format=json";
+export { coordinatesUrl, onelineAddressUrl };
+
 const TIMEOUT_MS = 15000;
 
 export class GeocoderError extends Error {
   constructor(public readonly kind: "network" | "bad_response") {
     super(`Census geocoder ${kind}`);
   }
-}
-
-export function onelineAddressUrl(address: string): string {
-  return `${BASE}/onelineaddress?address=${encodeURIComponent(address)}&${COMMON}`;
-}
-
-export function coordinatesUrl(latitude: number, longitude: number): string {
-  return `${BASE}/coordinates?x=${longitude}&y=${latitude}&${COMMON}`;
 }
 
 type Geography = { GEOID?: string };
@@ -110,7 +98,7 @@ async function getJson(url: string, fetchImpl: FetchLike): Promise<unknown> {
 }
 
 export async function searchAddress(address: string, fetchImpl: FetchLike = fetch): Promise<AddressCandidate[]> {
-  return parseAddressMatches(await getJson(onelineAddressUrl(address), fetchImpl));
+  return parseAddressMatches(await getJson(addressLookupUrl(address), fetchImpl));
 }
 
 export async function lookupCoordinates(
@@ -118,5 +106,5 @@ export async function lookupCoordinates(
   longitude: number,
   fetchImpl: FetchLike = fetch,
 ): Promise<GeoCodes | null> {
-  return parseCoordinates(await getJson(coordinatesUrl(latitude, longitude), fetchImpl));
+  return parseCoordinates(await getJson(coordinatesLookupUrl(latitude, longitude), fetchImpl));
 }

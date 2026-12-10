@@ -19,6 +19,8 @@ npm install
 npx expo start
 ```
 
+Press `w` to open the web preview. The Census address lookup doesn't allow browser requests (no CORS headers), so on web the app calls it through the same-origin API route `src/app/api/census+api.ts`. That route runs in the `npx expo start` dev server. A web export (`npx expo export -p web`) writes `dist/client` and `dist/server` and needs a server that runs API routes (for example `npx expo serve` or EAS Hosting); a plain static file host won't do. Phones call the Census lookup directly.
+
 ## Checks
 
 ```bash
