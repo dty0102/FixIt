@@ -22,10 +22,11 @@ describe("resolveChannels — New York City", () => {
     expect(ids(route(GEO.brooklyn, ["heat"], { subsidy: "nycha" }))).toEqual(["nycha"]);
   });
 
-  it("shows both HPD and NYCHA, flagged uncertain, when the renter isn't sure about subsidy", () => {
+  it("leads with HPD and adds NYCHA, flagged uncertain, when the renter isn't sure about subsidy", () => {
     const result = route(GEO.brooklyn, ["heat"], { subsidy: "unknown" });
-    expect(ids(result)).toEqual(["nycha", "nyc-311-hpd", "nyc-311-phone"]);
-    expect(result.matches.every((m) => m.uncertain.includes("subsidy"))).toBe(true);
+    expect(ids(result)).toEqual(["nyc-311-hpd", "nyc-311-phone", "nycha"]);
+    expect(result.matches[0].uncertain).toEqual([]);
+    expect(result.matches[2].uncertain).toEqual(["subsidy"]);
   });
 });
 

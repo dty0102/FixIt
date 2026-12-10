@@ -14,6 +14,9 @@ export const colors = {
   secondaryBorder: "#E3E5EA",
   danger: "#C62828",
   dangerSoft: "#FDECEA",
+  warning: "#B7791F",
+  warningSoft: "#FFF6E0",
+  success: "#2E7D32",
 } as const;
 
 export const radii = {

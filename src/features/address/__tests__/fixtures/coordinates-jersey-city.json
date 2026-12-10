@@ -1,0 +1,29 @@
+{
+  "result": {
+    "geographies": {
+      "States": [
+        {
+          "GEOID": "34",
+          "NAME": "New Jersey",
+          "STATE": "34"
+        }
+      ],
+      "County Subdivisions": [
+        {
+          "GEOID": "3401736000",
+          "NAME": "Jersey City city",
+          "STATE": "34",
+          "COUNTY": "017"
+        }
+      ],
+      "Counties": [
+        {
+          "GEOID": "34017",
+          "NAME": "Hudson County",
+          "STATE": "34",
+          "COUNTY": "017"
+        }
+      ]
+    }
+  }
+}

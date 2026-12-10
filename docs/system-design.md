@@ -138,7 +138,8 @@ Non-emergency issues that are still urgent (no heat in winter, no water, sparkin
 | `/intake/issues` | 3 · What's wrong? | Multi-select grid, one follow-up per category, optional photos and description |
 | `/intake/emergency` | 4 · Is it an emergency? | Gas or fire → `/emergency` |
 | `/intake/landlord` | 5 · Have you told your landlord? | Three answers; date picker for "in writing" |
-| `/emergency` | Call 911 / utility | Utility number from rules when known |
+| `/intake/summary` | Your plan | Where to file, the landlord's deadline (if already told in writing) and the next step. The next step becomes the letter (M4) or saving the case (M5) |
+| `/emergency` | Call 911 / utility | Generic advice for now: 911, or the emergency number on the gas bill |
 | `/letter/[caseId]` | Letter preview + edit | Renter and landlord names collected here; choose delivery |
 | `/letter/[caseId]/proof` | Proof of delivery | Photos and date, or "no proof" |
 | `/case/[caseId]` | Case detail | Timeline, deadline and its source, "Is it fixed?" |
@@ -255,7 +256,8 @@ What the v1 data holds:
 | New Jersey, statewide | Heat and hot water → local board of health; 3+ units → DCA Bureau of Housing Inspection (email, then phone); 1–2 units → town code enforcement; HUD-subsidized → HUD NJ office | Yes, from the official pages |
 | New Jersey towns | Jersey City code enforcement → Office of Code Compliance. Newark, Paterson and Elizabeth are in the place list, with no offices yet | Jersey City yes; others not yet researched |
 | Deadlines | Only the `world` fallback pair (24 hours / 14 days). No place-specific deadline is verified yet | Fallback |
-| Heat season | NYC Oct 1–May 31, NJ Oct 1–May 1, world default Oct 1–May 31 | NJ dates and the GEOIDs for the four NJ cities still need checking against official sources |
+| Heat season | NYC Oct 1–May 31, NJ Oct 1–May 1, world default Oct 1–May 31 | The NJ end date still needs checking |
+| Census codes | NYC's 5 counties; Jersey City, Newark, Paterson, Elizabeth and their counties | Yes, checked against the live Census geocoder (Dec 10, 2026) |
 
 ### 5.2 Case (on the phone)
 
@@ -325,8 +327,8 @@ Use the same walk over `deadlineRules` with `{emergency, units, subsidy}`. Unlik
 
 | Integration | Use | Notes |
 | --- | --- | --- |
-| **US Census Geocoder** (`geocoding.geo.census.gov`) | `onelineaddress` and `coordinates` endpoints → matched address + state, county and county-subdivision FIPS | Free, no key. NJ municipalities are county subdivisions, which gives town-level NJ routing. NYC = 5 county FIPS. To verify: which layers return county subdivisions. |
-| expo-location | "Use my location" → coordinates → Census reverse lookup → renter confirms | Asks for foreground permission only |
+| **US Census Geocoder** (`geocoding.geo.census.gov`) | `onelineaddress` → matched addresses with state, county and county-subdivision GEOIDs (`layers=States,Counties,County+Subdivisions`). `coordinates` → the same GEOIDs for a GPS point, but no street address | Free, no key. NJ municipalities are county subdivisions, which gives town-level NJ routing. NYC = 5 county GEOIDs. Has no CORS headers, so it works on phones but not in a browser preview |
+| expo-location | "Use my location": one GPS reading → the phone's reverse geocoder for the street address → Census `coordinates` for the GEOIDs → the address is put in the search box for the renter to confirm | Asks for foreground permission only |
 | Rules URL (`EXPO_PUBLIC_RULES_URL`) | Fetch on launch (at most every 24 h), validate, cache | Bundled snapshot when offline or invalid |
 | expo-mail-composer | Letter email, agency complaint email with attachments | If unavailable, fall back to a `mailto:` link without attachments |
 | expo-print + expo-sharing | Letter PDF (print version has a "Received by" block) | |

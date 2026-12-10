@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "2026-12-10.1",
+  "version": "2026-12-10.2",
   "jurisdictions": [
     {
       "id": "world",
@@ -969,7 +969,8 @@
         "subsidy": [
           "none",
           "section8",
-          "hud"
+          "hud",
+          "unknown"
         ]
       },
       "channel": "nyc-311-hpd",
@@ -983,7 +984,8 @@
         "subsidy": [
           "none",
           "section8",
-          "hud"
+          "hud",
+          "unknown"
         ]
       },
       "channel": "nyc-311-phone",

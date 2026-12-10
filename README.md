@@ -41,4 +41,7 @@ npm run validate-rules    # check data/rules/v1.json before shipping or publishi
 ## Status
 
 - Milestone 1 (scaffold): home screen, language picker, placeholder for intake screen 1.
-- Milestone 2 (routing): `src/features/routing` routes an address and issues to a filing channel and works out the landlord's deadline; `data/rules/v1.json` covers New York City and New Jersey. Not wired into screens yet.
+- Milestone 2 (routing): `src/features/routing` routes an address and issues to a filing channel and works out the landlord's deadline; `data/rules/v1.json` covers New York City and New Jersey. Wired into the intake in milestone 3.
+- Milestone 3 (intake): screens 1–5 (address with the Census geocoder or the phone's location, building, issues with follow-ups and photos, emergency check, landlord notice) and a "Your plan" summary showing where to file and the landlord's deadline. The letter (M4) and saved cases (M5) come next.
+
+Native modules (location, image picker, the date picker) need a development build or Expo Go on a phone; the web preview has fallbacks only for previewing layouts.

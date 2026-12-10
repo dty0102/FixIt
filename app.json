@@ -33,7 +33,21 @@
           "imageWidth": 76
         }
       ],
-      "expo-localization"
+      "expo-localization",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Repair Help uses your location once to fill in your address. It is not stored or tracked."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Repair Help lets you add photos of the repair problem. Photos stay on your phone unless you send them.",
+          "cameraPermission": "Repair Help lets you take photos of the repair problem. Photos stay on your phone unless you send them.",
+          "microphonePermission": false
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

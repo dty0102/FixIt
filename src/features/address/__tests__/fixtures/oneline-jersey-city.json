@@ -1,0 +1,52 @@
+{
+  "result": {
+    "addressMatches": [
+      {
+        "geographies": {
+          "States": [
+            {
+              "GEOID": "34",
+              "NAME": "New Jersey",
+              "STATE": "34"
+            }
+          ],
+          "County Subdivisions": [
+            {
+              "GEOID": "3401736000",
+              "NAME": "Jersey City city",
+              "STATE": "34",
+              "COUNTY": "017"
+            }
+          ],
+          "Counties": [
+            {
+              "GEOID": "34017",
+              "NAME": "Hudson County",
+              "STATE": "34",
+              "COUNTY": "017"
+            }
+          ]
+        },
+        "coordinates": {
+          "x": -74.043717132591,
+          "y": 40.718074519278
+        },
+        "addressComponents": {
+          "zip": "07302",
+          "streetName": "GROVE",
+          "preType": "",
+          "city": "JERSEY CITY",
+          "preDirection": "",
+          "suffixDirection": "",
+          "fromAddress": "274",
+          "state": "NJ",
+          "suffixType": "ST",
+          "toAddress": "280",
+          "suffixQualifier": "",
+          "preQualifier": ""
+        },
+        "matchedAddress": "280 GROVE ST, JERSEY CITY, NJ, 07302"
+      }
+    ]
+  }
+}

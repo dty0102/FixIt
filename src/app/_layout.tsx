@@ -4,6 +4,7 @@ import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";
 import { I18nextProvider, useTranslation } from "react-i18next";
 
+import { RulesProvider } from "@/features/rules/RulesProvider";
 import { i18n, initLocalization } from "@/shared/localization";
 import { colors } from "@/shared/theme";
 
@@ -28,7 +29,8 @@ function RootNavigator() {
           name="settings/language"
           options={{ title: t("language.title"), presentation: "modal" }}
         />
-        <Stack.Screen name="intake/address" options={{ title: t("home.start") }} />
+        <Stack.Screen name="intake" options={{ headerShown: false }} />
+        <Stack.Screen name="emergency" options={{ title: t("emergencyHelp.title") }} />
       </Stack>
     </>
   );
@@ -52,7 +54,9 @@ export default function RootLayout() {
 
   return (
     <I18nextProvider i18n={i18n}>
-      <RootNavigator />
+      <RulesProvider>
+        <RootNavigator />
+      </RulesProvider>
     </I18nextProvider>
   );
 }
