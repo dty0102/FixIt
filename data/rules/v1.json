@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "2026-12-10.2",
+  "version": "2026-12-10.3",
   "jurisdictions": [
     {
       "id": "world",
@@ -692,12 +692,14 @@
         }
       ],
       "whatNext": {
-        "en": "NYCHA handles repairs in public housing; HPD does not. Ask for a work order number and write it down.",
-        "es": "NYCHA se encarga de las reparaciones en la vivienda pública; HPD no. Pida un número de orden de trabajo y anótelo.",
-        "zh-Hans": "公共住房的维修由NYCHA负责，HPD不负责。请索取工单号码并记下来。"
+        "en": "Call NYCHA's Customer Contact Center or use MyNYCHA (both 24/7). NYCHA handles repairs in public housing; HPD does not. Ask for a work order number and write it down.",
+        "es": "Llame al Centro de Contacto con el Cliente de NYCHA o use MyNYCHA (ambos 24/7). NYCHA se encarga de las reparaciones en la vivienda pública; HPD no. Pida un número de orden de trabajo y anótelo.",
+        "zh-Hans": "请致电NYCHA客户联络中心或使用MyNYCHA（均全天24小时服务）。公共住房的维修由NYCHA负责，HPD不负责。请索取工单号码并记下来。"
       },
-      "verified": false,
-      "lastVerified": "2026-12-09"
+      "verified": true,
+      "lastVerified": "2026-12-10",
+      "phone": "718-707-7771",
+      "url": "https://on.nyc.gov/mynycha"
     },
     {
       "id": "nj-dca-bhi",
@@ -1102,5 +1104,66 @@
         "end": "05-31"
       }
     }
-  }
+  },
+  "legalAid": [
+    {
+      "id": "housing-court-answers",
+      "jurisdiction": "us-ny-nyc",
+      "name": "Housing Court Answers",
+      "phone": "212-962-4795",
+      "hours": {
+        "en": "Tuesday to Thursday, 9am to 5pm",
+        "es": "De martes a jueves, de 9 a. m. a 5 p. m.",
+        "zh-Hans": "周二至周四，上午9点至下午5点"
+      },
+      "about": {
+        "en": "Free information for New York City tenants about repairs, housing court and your rights.",
+        "es": "Información gratuita para inquilinos de la ciudad de Nueva York sobre reparaciones, la corte de vivienda y sus derechos.",
+        "zh-Hans": "为纽约市租户免费提供关于维修、住房法庭和您权利的信息。"
+      },
+      "languages": [
+        "en"
+      ],
+      "source": "https://www.lawhelpny.org/hotlines",
+      "verified": true,
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "id": "lawhelpny",
+      "jurisdiction": "us-ny",
+      "name": "LawHelpNY",
+      "url": "https://www.lawhelpny.org/issues/housing",
+      "about": {
+        "en": "Find free legal help and guides for tenants anywhere in New York State.",
+        "es": "Encuentre ayuda legal gratuita y guías para inquilinos en todo el estado de Nueva York.",
+        "zh-Hans": "查找纽约州各地租户的免费法律帮助和指南。"
+      },
+      "languages": [
+        "en",
+        "es"
+      ],
+      "source": "https://www.lawhelpny.org/",
+      "verified": true,
+      "lastVerified": "2026-12-10"
+    },
+    {
+      "id": "lsnj-hotline",
+      "jurisdiction": "us-nj",
+      "name": "Legal Services of New Jersey (LSNJLAW Hotline)",
+      "phone": "1-888-576-5529",
+      "url": "https://www.lsnjlawhotline.org",
+      "about": {
+        "en": "Free civil legal help for low-income New Jersey residents. Call or apply online.",
+        "es": "Ayuda legal civil gratuita para residentes de Nueva Jersey de bajos ingresos. Llame o presente su solicitud en línea.",
+        "zh-Hans": "为新泽西州低收入居民提供免费民事法律帮助。可致电或在线申请。"
+      },
+      "languages": [
+        "en",
+        "es"
+      ],
+      "source": "https://www.lsnjlaw.org/",
+      "verified": true,
+      "lastVerified": "2026-12-10"
+    }
+  ]
 }

@@ -144,11 +144,12 @@ Non-emergency issues that are still urgent (no heat in winter, no water, sparkin
 | `/intake/deliver` | Send the letter | Email (mail app with the PDF and photos attached; asks "Did you send it?" when the result is unclear or it fell back to `mailto:`), print (PDF with a "Received by" block via the share sheet), or another way |
 | `/intake/proof?mode=print\|other` | Proof of delivery | Mailed or handed over (print), the date, proof photos, or "I don't have proof" (sets `noProof`) |
 | `/case/[caseId]` | Case detail | Status, timeline, deadline and its source, photos and proof, "Share the letter". Waiting: "It's fixed". Due: "Is it fixed?" (no → filing). Filing: where to file (channels recomputed from the saved chain, issues and building under the current rules) and "I filed it". Delete. Reminder taps open it |
-| `/file/[caseId]` | 6 · Here's where to file | Primary card plus secondary channels, each with its actions (email → "Write the email", web form → "Open the form", any phone → "Call"; no number → "What to say on the phone"), what to have ready, disclaimer. Legal-aid link deferred to M7 (needs verified contacts in the rules) |
+| `/file/[caseId]` | 6 · Here's where to file | Primary card plus secondary channels, each with its actions (email → "Write the email", web form → "Open the form", any phone → "Call"; no number → "What to say on the phone"), what to have ready, free legal help (`legalAidFor`), disclaimer |
 | `/file/[caseId]/email?channel=` | Agency email | English complaint email built from the case (problems, notice date and method, deadline), letter PDF + photos + proof attached; the renter sends it from their mail app |
 | `/file/[caseId]/webform?channel=` | WebView + copy panel | `incognito` WebView of the agency form; tap-to-copy rows (English values); never injects or submits; no login storage. Web preview: opens a new tab instead |
 | `/file/[caseId]/call?channel=` | Call script | `tel:` (and TTY) buttons; script read in English with the renter's language underneath; tip to ask for their language when the channel offers it, else an interpreter |
 | `/file/[caseId]/done?channel=` | "I filed it" | Optional reference number; stores `{filedOn, channelId, submitType, reference}` on the case |
+| `/settings/about` (modal) | About and privacy | What stays on the phone, rules version and where it came from (built in, cached or downloaded), app version, "Delete all my cases" with a confirm |
 
 `intake/_layout.tsx` holds the in-memory `IntakeDraft`, including the letter screens, so the letter is built from the same draft and needs no case ID. The draft becomes a `Case` only when it's saved, after screen 5 (or after the letter is delivered).
 
@@ -201,6 +202,14 @@ type RulesBundle = {
   deadlineRules: DeadlineRule[];
   localOffices: Record<JurisdictionId, { boardOfHealth?: ChannelId; codeEnforcement?: ChannelId; townHall?: ChannelId }>;
   seasons: { heat: Record<JurisdictionId, { start: "MM-DD"; end: "MM-DD" }> };
+  legalAid?: LegalAid[];        // free legal help, shown on the letter and hand-off screens
+};
+
+type LegalAid = {
+  id: string; jurisdiction: JurisdictionId;     // shown for every address under this place, most local first
+  name: string; phone?: string; url?: string;   // at least one of phone or url (https)
+  hours?: LocalizedText; about: LocalizedText; languages: string[];
+  source: string; verified: boolean; lastVerified: string;
 };
 
 type Jurisdiction = {
@@ -258,11 +267,12 @@ What the v1 data holds:
 
 | Area | Data | Verified? |
 | --- | --- | --- |
-| New York City | 311 → HPD (online, then phone) for private rentals, including Section 8 and HUD; NYCHA for public housing | HPD yes; NYCHA no |
+| New York City | 311 → HPD (online, then phone) for private rentals, including Section 8 and HUD; NYCHA for public housing (Customer Contact Center 718-707-7771, MyNYCHA) | Yes (NYCHA checked Dec 10, 2026) |
 | New Jersey, statewide | Heat and hot water → local board of health; 3+ units → DCA Bureau of Housing Inspection (email, then phone); 1–2 units → town code enforcement; HUD-subsidized → HUD NJ office | Yes, from the official pages |
 | New Jersey towns | Jersey City code enforcement → Office of Code Compliance. Newark, Paterson and Elizabeth are in the place list, with no offices yet | Jersey City yes; others not yet researched |
 | Deadlines | Only the `world` fallback pair (24 hours / 14 days). No place-specific deadline is verified yet | Fallback |
 | Heat season | NYC Oct 1–May 31, NJ Oct 1–May 1, world default Oct 1–May 31 | The NJ end date still needs checking |
+| Legal aid | NYC: Housing Court Answers hotline; New York State: LawHelpNY; New Jersey: Legal Services of New Jersey hotline | Yes, from the groups' own pages (Dec 10, 2026) |
 | Census codes | NYC's 5 counties; Jersey City, Newark, Paterson, Elizabeth and their counties | Yes, checked against the live Census geocoder (Dec 10, 2026) |
 
 ### 5.2 Case (on the phone)
@@ -335,7 +345,7 @@ Use the same walk over `deadlineRules` with `{emergency, units, subsidy}`. Unlik
 | --- | --- | --- |
 | **US Census Geocoder** (`geocoding.geo.census.gov`) | `onelineaddress` → matched addresses with state, county and county-subdivision GEOIDs (`layers=States,Counties,County+Subdivisions`). `coordinates` → the same GEOIDs for a GPS point, but no street address | Free, no key. NJ municipalities are county subdivisions, which gives town-level NJ routing. NYC = 5 county GEOIDs. Has no CORS headers, so it works on phones but not in a browser preview |
 | expo-location | "Use my location": one GPS reading → the phone's reverse geocoder for the street address → Census `coordinates` for the GEOIDs → the address is put in the search box for the renter to confirm | Asks for foreground permission only |
-| Rules URL (`EXPO_PUBLIC_RULES_URL`) | Fetch on launch (at most every 24 h), validate, cache | Bundled snapshot when offline or invalid |
+| Rules URL (`EXPO_PUBLIC_RULES_URL`) | Fetch on launch (at most every 24 h, 10 s timeout), validate, cache; used only if its `version` is newer than the bundled one | Bundled snapshot when offline or invalid. Publish with `npm run build-rules` → `dist/rules/v1.json` on any public HTTPS host |
 | expo-mail-composer | Letter email, agency complaint email with attachments | If unavailable, fall back to a `mailto:` link without attachments |
 | expo-print + expo-sharing | Letter PDF (print version has a "Received by" block) | |
 | expo-notifications | Local notification at `dueAt`, `data: {caseId}` | Deep link handled in the root layout, including cold start |
@@ -350,6 +360,7 @@ Use the same walk over `deadlineRules` with `{emergency, units, subsidy}`. Unlik
 - The Census lookup sends the address to a US government service. Say so on screen 1.
 - Photos are stored in the app sandbox, not the camera roll. Deleting a case deletes its folder.
 - "Not legal advice" and a legal-aid link appear on the letter and hand-off screens. Every channel shows when it was last verified, and unverified channels (NYCHA, NJ towns) are labelled "We haven't confirmed this yet".
+- **Accessibility:** text colours meet WCAG AA (4.5:1) on every background; radios and checkboxes expose `aria-checked`; buttons have labels that match their visible text. Audited with axe-core on the web preview.
 - **Stale data risk:** `scripts/validate-rules.ts` checks references and flags `lastVerified` older than 90 days. It runs in CI and before each rules publish.
 
 ---
@@ -387,5 +398,5 @@ Milestones:
 - An address autocomplete provider. Census has no autocomplete; any provider needs a key and is a third party.
 - The NJ per-town office data and the NYCHA channel need verification before launch.
 - The landlord letter wording needs legal review, plus state-specific variants.
-- The app name, bundle ID and icons.
-- Expo API names here come from memory because docs.expo.dev was unreachable from this session. They will be checked against the installed SDK 58 type definitions before coding.
+- The app name, icons and bundle ID. `app.json` uses the placeholder `org.repairhelp.app` for iOS and Android; it must be replaced before the first store build.
+- Where to host the remote rules file (it must be publicly readable), and whether to add EAS Update for over-the-air app updates (not configured).

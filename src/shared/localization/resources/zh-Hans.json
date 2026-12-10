@@ -19,7 +19,8 @@
     "changeLanguage": "更改语言",
     "moreIssues": "另有 {{count}} 项",
     "deadlineOn": "期限：{{date}}",
-    "openCase": "打开案件：{{issues}}，{{status}}"
+    "openCase": "打开案件：{{issues}}，{{status}}",
+    "about": "关于"
   },
   "language": {
     "title": "选择语言",
@@ -282,8 +283,8 @@
     "subject": "主题",
     "attachmentsTitle": "附件",
     "attachLetter": "您给房东的信（PDF）",
-    "attachPhotos": "{{count}} 张问题照片",
-    "attachProof": "{{count}} 张送达证明照片",
+    "attachPhotos": "问题照片（{{count}}）",
+    "attachProof": "送达证明照片（{{count}}）",
     "noAttachments": "没有附件。您可以在邮件应用中添加照片。",
     "send": "打开邮件应用"
   },
@@ -342,5 +343,31 @@
     "email": "电子邮件",
     "copied": "已复制",
     "copyLabel": "复制{{label}}"
+  },
+  "legalAid": {
+    "title": "免费法律帮助",
+    "intro": "不确定自己的权利，或担心房东的反应？这些机构免费帮助租户。",
+    "website": "访问网站"
+  },
+  "about": {
+    "title": "关于与隐私",
+    "privacyTitle": "您的信息",
+    "privacyPhone": "您的案件、照片和信件只保存在这部手机上。无需账户。",
+    "privacyCensus": "为确定您所在的地区，您的地址会发送到美国人口普查局的地址查询服务。",
+    "privacySend": "除非您自己发送，否则不会有其他信息离开您的手机：信件、邮件和电话只有在您按下发送或拨打时才会发出。",
+    "privacyLost": "如果手机丢失或重置，您的案件也会丢失。请保留重要内容的副本。",
+    "rulesTitle": "投诉渠道信息",
+    "rulesBody": "部门、电话和期限来自我们核查和更新的列表。每个部门都会显示最后核查的日期。",
+    "rulesVersion": "列表版本 {{version}}",
+    "source_bundled": "内置于应用",
+    "source_cache": "已更新",
+    "source_remote": "今天已更新",
+    "appVersion": "应用版本 {{version}}",
+    "dataTitle": "您的数据",
+    "deleteAll": "删除我的所有案件（{{count}}）",
+    "deleteAllTitle": "删除您的所有案件？",
+    "deleteAllBody": "这会从手机上删除所有已保存的案件（{{count}}）及其照片、信件和提醒。此操作无法撤销。",
+    "deletedAll": "已从手机上删除您的所有案件。",
+    "noData": "这部手机上没有保存任何案件。"
   }
 }

@@ -23,6 +23,8 @@ type CasesContextValue = {
   /** Saves a changed case. A case that is fixed or filed no longer needs its reminder. */
   updateCase: (item: Case) => Promise<void>;
   removeCase: (id: string) => Promise<void>;
+  /** Deletes every case, its files and its reminder. */
+  removeAllCases: () => Promise<void>;
 };
 
 const CasesContext = createContext<CasesContextValue | null>(null);
@@ -111,11 +113,20 @@ export function CasesProvider({ children }: { children: ReactNode }) {
     [cases],
   );
 
+  const removeAllCases = useCallback(async () => {
+    for (const item of cases) {
+      await cancelReminder(item.reminderId);
+      deleteCaseFiles(item.id);
+      await deleteCase(item.id);
+    }
+    setCases([]);
+  }, [cases]);
+
   const getCase = useCallback((id: string) => cases.find((c) => c.id === id), [cases]);
 
   const value = useMemo(
-    () => ({ cases, loaded, getCase, addCaseFromDraft, updateCase, removeCase }),
-    [cases, loaded, getCase, addCaseFromDraft, updateCase, removeCase],
+    () => ({ cases, loaded, getCase, addCaseFromDraft, updateCase, removeCase, removeAllCases }),
+    [cases, loaded, getCase, addCaseFromDraft, updateCase, removeCase, removeAllCases],
   );
   return <CasesContext.Provider value={value}>{children}</CasesContext.Provider>;
 }

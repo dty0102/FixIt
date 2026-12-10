@@ -20,7 +20,7 @@ export default function LanguageScreen() {
             <Pressable
               key={lang.code}
               accessibilityRole="radio"
-              accessibilityState={{ selected }}
+              aria-checked={selected}
               onPress={() => void changeAppLanguage(lang.code)}
               style={[styles.option, selected && styles.optionSelected]}
             >

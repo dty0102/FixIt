@@ -34,6 +34,7 @@ function RootNavigator() {
           name="settings/language"
           options={{ title: t("language.title"), presentation: "modal" }}
         />
+        <Stack.Screen name="settings/about" options={{ title: t("about.title"), presentation: "modal" }} />
         <Stack.Screen name="intake" options={{ headerShown: false }} />
         <Stack.Screen name="emergency" options={{ title: t("emergencyHelp.title") }} />
         <Stack.Screen name="case/[caseId]" options={{ title: t("caseDetail.headerTitle") }} />

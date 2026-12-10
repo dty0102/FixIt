@@ -2,10 +2,14 @@ import { useRouter } from "expo-router";
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 
+import { LegalAidSection } from "@/features/handoff/components/LegalAidSection";
 import { ScreenTitle } from "@/features/intake/components/ScreenTitle";
 import { useIntake } from "@/features/intake/IntakeProvider";
+import { chainFor } from "@/features/intake/logic";
 import { LetterPreview } from "@/features/letter/components/LetterPreview";
 import { useDraftLetter } from "@/features/letter/useDraftLetter";
+import { legalAidFor } from "@/features/routing";
+import { useRules } from "@/features/rules/RulesProvider";
 import { AppButton } from "@/shared/components/AppButton";
 import { InfoBox } from "@/shared/components/InfoBox";
 import { Screen } from "@/shared/components/Screen";
@@ -17,6 +21,7 @@ export default function LetterScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const { draft, update } = useIntake();
+  const { bundle } = useRules();
   const letter = useDraftLetter();
   const hasName = draft.renter.name.trim().length > 0;
 
@@ -104,6 +109,9 @@ export default function LetterScreen() {
         <InfoBox>{t("letter.englishNote")}</InfoBox>
         <LetterPreview letter={letter} />
       </View>
+
+      <LegalAidSection entries={legalAidFor(bundle, chainFor(bundle, draft))} />
+      <Text style={styles.disclaimer}>{t("common.notLegalAdvice")}</Text>
     </Screen>
   );
 }
@@ -117,6 +125,13 @@ const styles = StyleSheet.create({
     fontSize: 19,
     fontWeight: "700",
     color: colors.ink,
+  },
+  disclaimer: {
+    marginTop: 22,
+    fontSize: 13,
+    lineHeight: 18,
+    color: colors.muted,
+    textAlign: "center",
   },
   footerHint: {
     fontSize: 14,

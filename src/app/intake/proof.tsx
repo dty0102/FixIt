@@ -87,7 +87,7 @@ export default function ProofScreen() {
           {photos.length === 0 ? (
             <Pressable
               accessibilityRole="checkbox"
-              accessibilityState={{ checked: noProof }}
+              aria-checked={noProof}
               onPress={() => setNoProof(!noProof)}
               style={({ pressed }) => [styles.check, pressed && styles.pressed]}
             >

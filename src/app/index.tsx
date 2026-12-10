@@ -26,15 +26,26 @@ export default function HomeScreen() {
     <Screen scroll>
       <View style={styles.topBar}>
         <Text style={styles.brand}>{t("common.appName")}</Text>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t("home.changeLanguage")}
-          hitSlop={8}
-          onPress={() => router.push("/settings/language")}
-          style={({ pressed }) => pressed && styles.pressed}
-        >
-          <Text style={styles.language}>{languageNativeName(i18n.language)}</Text>
-        </Pressable>
+        <View style={styles.topActions}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`${languageNativeName(i18n.language)}, ${t("home.changeLanguage")}`}
+            hitSlop={8}
+            onPress={() => router.push("/settings/language")}
+            style={({ pressed }) => pressed && styles.pressed}
+          >
+            <Text style={styles.language}>{languageNativeName(i18n.language)}</Text>
+          </Pressable>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t("about.title")}
+            hitSlop={8}
+            onPress={() => router.push("/settings/about")}
+            style={({ pressed }) => pressed && styles.pressed}
+          >
+            <Text style={styles.language}>{t("home.about")}</Text>
+          </Pressable>
+        </View>
       </View>
 
       <View style={styles.intro}>
@@ -91,6 +102,10 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: "500",
     color: colors.blue,
+  },
+  topActions: {
+    flexDirection: "row",
+    gap: 18,
   },
   pressed: {
     opacity: 0.6,

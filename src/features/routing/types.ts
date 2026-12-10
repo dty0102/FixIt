@@ -181,6 +181,27 @@ export type RulesBundle = {
   deadlineRules: DeadlineRule[];
   localOffices: Record<string, LocalOffices>;
   seasons: { heat: Record<string, Season> };
+  /** Free legal help, shown on the hand-off screen. Optional so older bundles stay valid. */
+  legalAid?: LegalAid[];
+};
+
+/** A free legal help line or website for renters in a place. */
+export type LegalAid = {
+  id: string;
+  /** Shown for addresses whose jurisdiction chain includes this id. */
+  jurisdiction: string;
+  name: string;
+  phone?: string;
+  url?: string;
+  /** When the phone line is open. */
+  hours?: LocalizedText;
+  about: LocalizedText;
+  languages: string[];
+  /** The page the contact details were checked against. */
+  source: string;
+  verified: boolean;
+  /** ISO date (YYYY-MM-DD). */
+  lastVerified: string;
 };
 
 /** Channel id used when a town's office is unknown: "Call your town hall". Must exist in every bundle. */

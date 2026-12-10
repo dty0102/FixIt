@@ -67,7 +67,7 @@ export default function IssuesScreen() {
             <Pressable
               key={issue.id}
               accessibilityRole="checkbox"
-              accessibilityState={{ checked: selected }}
+              aria-checked={selected}
               accessibilityLabel={label}
               onPress={() => update({ issues: toggleIssue(draft.issues, issue.id) })}
               style={({ pressed }) => [styles.tile, selected && styles.tileSelected, pressed && styles.pressed]}

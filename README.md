@@ -24,9 +24,38 @@ npx expo start
 ```bash
 npx tsc --noEmit
 npx expo lint
-npm test                  # unit tests (routing engine)
+npm test                  # unit tests
 npm run validate-rules    # check data/rules/v1.json before shipping or publishing it
 ```
+
+## Remote rules
+
+The app ships with `data/rules/v1.json` and, when `EXPO_PUBLIC_RULES_URL` is set at build time, checks that URL once a day. A downloaded file is used only if it is valid and its `version` is newer.
+
+```bash
+npm run build-rules                                   # validate and write dist/rules/v1.json
+npm run build-rules -- --live https://example.org/rules/v1.json   # also refuse a version that isn't newer than what's live
+```
+
+Upload `dist/rules/v1.json` to any public HTTPS host. Bump `version` (`YYYY-MM-DD.N`) on every change.
+
+## Builds (EAS)
+
+`eas.json` has `development` (dev client), `development-simulator`, `preview` (internal; Android APK) and `production` profiles. Build numbers are kept by EAS (`appVersionSource: remote`).
+
+```bash
+npx eas-cli@latest init
+```
+
+```bash
+npx eas-cli@latest build --profile development --platform android
+```
+
+```bash
+npx eas-cli@latest env:create --name EXPO_PUBLIC_RULES_URL --value https://example.org/rules/v1.json --environment production --visibility plaintext
+```
+
+Before the first store build, replace the placeholder bundle ID `org.repairhelp.app` in `app.json`. EAS Update (over-the-air updates) is not configured.
 
 ## Layout
 
@@ -36,7 +65,7 @@ npm run validate-rules    # check data/rules/v1.json before shipping or publishi
 | `src/features/` | Feature modules (routing, intake, letter, cases, reminders, handoff) |
 | `src/shared/` | Components, theme, storage, localization |
 | `data/rules/` | Routing rules bundle: places, issues, channels, routing and deadline rules |
-| `scripts/` | `validate-rules.ts` |
+| `scripts/` | `validate-rules.ts`, `build-rules.ts` |
 
 ## Status
 
@@ -45,6 +74,7 @@ npm run validate-rules    # check data/rules/v1.json before shipping or publishi
 - Milestone 3 (intake): screens 1–5 (address with the Census geocoder or the phone's location, building, issues with follow-ups and photos, emergency check, landlord notice) and a "Your plan" summary showing where to file and the landlord's deadline.
 - Milestone 4 (letter): an English repair letter built from the intake, with a live preview; sent by email (PDF and photos attached), printed from a PDF with a "Received by" line, or sent another way; then proof of delivery (photos, or "no proof"). The delivery date starts the landlord's deadline.
 - Milestone 5 (cases): "Save my case" stores the case on the phone (AsyncStorage, with photos, proof and the letter PDF copied into the app's documents folder) and schedules one local reminder on the deadline. Home lists cases, due ones first. The case screen shows the timeline and asks "Is it fixed?" once the deadline passes; if not, it shows where to file and "I filed it". Tapping the reminder opens the case.
-- Milestone 6 (hand-off): "Here's where to file" gives each office an action built from the saved case: an English complaint email with the letter, photos and proof attached; the agency's web form in an in-app browser with tap-to-copy details; or a call button with a script in English (and the renter's language underneath). "I filed it" records the office and reference number. Polish, remote rules and EAS profiles (M7) come next.
+- Milestone 6 (hand-off): "Here's where to file" gives each office an action built from the saved case: an English complaint email with the letter, photos and proof attached; the agency's web form in an in-app browser with tap-to-copy details; or a call button with a script in English (and the renter's language underneath). "I filed it" records the office and reference number.
+- Milestone 7 (polish): free legal-help contacts (NYC, New York State, New Jersey) on the letter and hand-off screens; verified NYCHA contact; About and privacy screen with "Delete all my cases"; translation checks (every key and variable present in Spanish and Chinese); WCAG AA colours and screen-reader states; rules download timeout and `build-rules` for publishing; EAS build profiles.
 
 Native modules (location, image picker, the date picker, mail composer, print, notifications, file system, web view, clipboard) need a development build or Expo Go on a phone; the web preview has fallbacks only for previewing layouts. Sending email needs a real phone with a mail account: the iOS Simulator has no Mail app, so it falls back to a `mailto:` link.

@@ -206,10 +206,36 @@ export function validateBundle(input: unknown): ValidationResult {
     }
   });
 
+  // Legal aid (optional)
+  if (input.legalAid !== undefined) {
+    if (!Array.isArray(input.legalAid)) {
+      err("legalAid must be an array");
+    } else {
+      const seen = new Set<string>();
+      input.legalAid.forEach((a, i) => {
+        const at = `legalAid[${i}]`;
+        if (!isObj(a) || !isString(a.id)) return err(`${at}: needs an id`);
+        const label = `${at} (${a.id})`;
+        if (seen.has(a.id)) err(`${label}: duplicate id`);
+        seen.add(a.id);
+        if (!jurisdictionIds.has(a.jurisdiction as string)) err(`${label}: unknown jurisdiction "${String(a.jurisdiction)}"`);
+        if (!isString(a.name)) err(`${label}: needs a name`);
+        if (!isString(a.phone) && !isString(a.url)) err(`${label}: needs a phone or a url`);
+        if (a.url !== undefined && !/^https:\/\//.test(String(a.url))) err(`${label}: url must start with https://`);
+        if (a.hours !== undefined && !isLocalized(a.hours)) err(`${label}: hours needs English text`);
+        if (!isLocalized(a.about)) err(`${label}: about needs English text`);
+        if (!Array.isArray(a.languages)) err(`${label}: languages must be an array`);
+        if (!isString(a.source)) err(`${label}: needs the source page it was checked against`);
+        if (typeof a.verified !== "boolean") err(`${label}: verified must be true or false`);
+        if (!isString(a.lastVerified) || !ISO_DATE.test(a.lastVerified)) err(`${label}: lastVerified must be YYYY-MM-DD`);
+      });
+    }
+  }
+
   return errors.length > 0 ? { ok: false, errors } : { ok: true, bundle: input as unknown as RulesBundle };
 }
 
-/** Channels and deadline rules whose lastVerified is older than maxAgeDays (default 90). */
+/** Channels, deadline rules and legal aid whose lastVerified is older than maxAgeDays (default 90). */
 export function findStaleEntries(bundle: RulesBundle, now: Date, maxAgeDays = 90): string[] {
   const cutoff = now.getTime() - maxAgeDays * 24 * 60 * 60 * 1000;
   const stale = (date: string) => new Date(`${date}T00:00:00`).getTime() < cutoff;
@@ -218,6 +244,7 @@ export function findStaleEntries(bundle: RulesBundle, now: Date, maxAgeDays = 90
     ...bundle.deadlineRules
       .filter((r) => stale(r.lastVerified))
       .map((r) => `deadline rule ${r.jurisdiction} ${r.issues === "*" ? "*" : r.issues.join(",")} (${r.lastVerified})`),
+    ...(bundle.legalAid ?? []).filter((a) => stale(a.lastVerified)).map((a) => `legal aid ${a.id} (${a.lastVerified})`),
   ];
 }
 

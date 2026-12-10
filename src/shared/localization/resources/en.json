@@ -19,7 +19,8 @@
     "changeLanguage": "Change language",
     "moreIssues": "+{{count}} more",
     "deadlineOn": "Deadline {{date}}",
-    "openCase": "Open case: {{issues}}, {{status}}"
+    "openCase": "Open case: {{issues}}, {{status}}",
+    "about": "About"
   },
   "language": {
     "title": "Choose your language",
@@ -282,8 +283,8 @@
     "subject": "Subject",
     "attachmentsTitle": "Attached",
     "attachLetter": "Your letter to the landlord (PDF)",
-    "attachPhotos": "{{count}} photos of the problem",
-    "attachProof": "{{count}} proof of delivery photos",
+    "attachPhotos": "Photos of the problem ({{count}})",
+    "attachProof": "Proof of delivery photos ({{count}})",
     "noAttachments": "No attachments. You can add photos in your mail app.",
     "send": "Open my mail app"
   },
@@ -342,5 +343,31 @@
     "email": "Email",
     "copied": "Copied",
     "copyLabel": "Copy {{label}}"
+  },
+  "legalAid": {
+    "title": "Free legal help",
+    "intro": "Not sure about your rights, or worried about your landlord's response? These groups help renters for free.",
+    "website": "Visit the website"
+  },
+  "about": {
+    "title": "About and privacy",
+    "privacyTitle": "Your information",
+    "privacyPhone": "Your cases, photos and letters are stored only on this phone. There is no account.",
+    "privacyCensus": "To find your area, your address is sent to the U.S. Census Bureau's address lookup.",
+    "privacySend": "Nothing else leaves your phone unless you send it: your letter, emails and calls go out only when you press send or call.",
+    "privacyLost": "If you lose or reset this phone, your cases are gone too. Keep copies of anything important.",
+    "rulesTitle": "Where-to-file information",
+    "rulesBody": "Offices, phone numbers and deadlines come from a list we check and update. Each office shows when it was last checked.",
+    "rulesVersion": "List version {{version}}",
+    "source_bundled": "built into the app",
+    "source_cache": "updated",
+    "source_remote": "updated today",
+    "appVersion": "App version {{version}}",
+    "dataTitle": "Your data",
+    "deleteAll": "Delete all my cases ({{count}})",
+    "deleteAllTitle": "Delete all your cases?",
+    "deleteAllBody": "This removes every saved case ({{count}}) from this phone, with its photos, letters and reminders. It can't be undone.",
+    "deletedAll": "All your cases were deleted from this phone.",
+    "noData": "No cases are saved on this phone."
   }
 }

@@ -3,10 +3,11 @@ import { StyleSheet, Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 
 import { ChannelCard } from "@/features/handoff/components/ChannelCard";
+import { LegalAidSection } from "@/features/handoff/components/LegalAidSection";
 import { caseRouting } from "@/features/handoff/content";
 import { useFilingCase } from "@/features/handoff/useFilingCase";
 import { ScreenTitle } from "@/features/intake/components/ScreenTitle";
-import { localize, type Channel } from "@/features/routing";
+import { legalAidFor, localize, type Channel } from "@/features/routing";
 import { AppButton } from "@/shared/components/AppButton";
 import { InfoBox } from "@/shared/components/InfoBox";
 import { Screen } from "@/shared/components/Screen";
@@ -88,6 +89,8 @@ export default function FileScreen() {
           ))}
         </View>
       ) : null}
+
+      <LegalAidSection entries={legalAidFor(bundle, item.jurisdictionChain)} />
 
       <Text style={styles.disclaimer}>{t("common.notLegalAdvice")}</Text>
     </Screen>

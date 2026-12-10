@@ -19,7 +19,8 @@
     "changeLanguage": "Cambiar idioma",
     "moreIssues": "+{{count}} más",
     "deadlineOn": "Plazo: {{date}}",
-    "openCase": "Abrir caso: {{issues}}, {{status}}"
+    "openCase": "Abrir caso: {{issues}}, {{status}}",
+    "about": "Información"
   },
   "language": {
     "title": "Elija su idioma",
@@ -282,8 +283,8 @@
     "subject": "Asunto",
     "attachmentsTitle": "Adjuntos",
     "attachLetter": "Su carta al dueño (PDF)",
-    "attachPhotos": "{{count}} fotos del problema",
-    "attachProof": "{{count}} fotos de prueba de entrega",
+    "attachPhotos": "Fotos del problema ({{count}})",
+    "attachProof": "Fotos de prueba de entrega ({{count}})",
     "noAttachments": "Sin adjuntos. Puede agregar fotos en su aplicación de correo.",
     "send": "Abrir mi correo"
   },
@@ -342,5 +343,31 @@
     "email": "Correo electrónico",
     "copied": "Copiado",
     "copyLabel": "Copiar {{label}}"
+  },
+  "legalAid": {
+    "title": "Ayuda legal gratuita",
+    "intro": "¿No está seguro de sus derechos o le preocupa la respuesta del dueño? Estos grupos ayudan a los inquilinos gratis.",
+    "website": "Visitar el sitio web"
+  },
+  "about": {
+    "title": "Información y privacidad",
+    "privacyTitle": "Su información",
+    "privacyPhone": "Sus casos, fotos y cartas se guardan solo en este teléfono. No hay cuenta.",
+    "privacyCensus": "Para saber en qué zona vive, su dirección se envía al servicio de direcciones de la Oficina del Censo de EE. UU.",
+    "privacySend": "Nada más sale de su teléfono a menos que usted lo envíe: su carta, correos y llamadas solo salen cuando usted los envía o llama.",
+    "privacyLost": "Si pierde o restablece este teléfono, también perderá sus casos. Guarde copias de lo importante.",
+    "rulesTitle": "Información sobre dónde presentar quejas",
+    "rulesBody": "Las oficinas, teléfonos y plazos vienen de una lista que revisamos y actualizamos. Cada oficina muestra cuándo se revisó por última vez.",
+    "rulesVersion": "Versión de la lista {{version}}",
+    "source_bundled": "incluida en la aplicación",
+    "source_cache": "actualizada",
+    "source_remote": "actualizada hoy",
+    "appVersion": "Versión de la aplicación {{version}}",
+    "dataTitle": "Sus datos",
+    "deleteAll": "Borrar todos mis casos ({{count}})",
+    "deleteAllTitle": "¿Borrar todos sus casos?",
+    "deleteAllBody": "Esto borra de este teléfono todos los casos guardados ({{count}}), con sus fotos, cartas y recordatorios. No se puede deshacer.",
+    "deletedAll": "Se borraron todos sus casos de este teléfono.",
+    "noData": "No hay casos guardados en este teléfono."
   }
 }

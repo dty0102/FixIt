@@ -79,7 +79,7 @@ export default function WebFormScreen() {
           )}
           <Pressable
             accessibilityRole="button"
-            accessibilityState={{ expanded: panelOpen }}
+            aria-expanded={panelOpen}
             onPress={() => setPanelOpen(!panelOpen)}
             hitSlop={8}
           >

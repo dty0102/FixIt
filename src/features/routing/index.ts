@@ -15,3 +15,4 @@ export {
   type RulesSource,
 } from "./loadRules";
 export { issueDetail, localize } from "./localize";
+export { legalAidFor } from "./legalAid";

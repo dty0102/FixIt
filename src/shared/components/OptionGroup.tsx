@@ -39,7 +39,7 @@ export function OptionGroup<T extends string | number | boolean | null>({
             <Pressable
               key={String(option.value)}
               accessibilityRole="radio"
-              accessibilityState={{ selected }}
+              aria-checked={selected}
               accessibilityLabel={option.description ? `${option.label}. ${option.description}` : option.label}
               onPress={() => onChange(option.value)}
               style={({ pressed }) => [

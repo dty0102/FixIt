@@ -1,7 +1,7 @@
 import { Image } from "expo-image";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
-import { Alert, Platform, Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 
 import { StatusChip } from "@/features/cases/components/StatusChip";
@@ -17,21 +17,10 @@ import { localize } from "@/features/routing";
 import { useRules } from "@/features/rules/RulesProvider";
 import { AppButton } from "@/shared/components/AppButton";
 import { InfoBox } from "@/shared/components/InfoBox";
+import { confirmDestructive } from "@/shared/confirm";
 import { Screen } from "@/shared/components/Screen";
 import { formatDate } from "@/shared/format";
 import { colors } from "@/shared/theme";
-
-function confirmDelete(title: string, body: string, confirm: string, cancel: string): Promise<boolean> {
-  if (Platform.OS === "web") {
-    return Promise.resolve(window.confirm(`${title}\n\n${body}`));
-  }
-  return new Promise((resolve) =>
-    Alert.alert(title, body, [
-      { text: cancel, style: "cancel", onPress: () => resolve(false) },
-      { text: confirm, style: "destructive", onPress: () => resolve(true) },
-    ]),
-  );
-}
 
 /** One saved case: its deadline, timeline and, once the deadline passes, "Is it fixed?" and where to file. */
 export default function CaseScreen() {
@@ -69,7 +58,7 @@ export default function CaseScreen() {
   const openFiling = () => router.push({ pathname: "/file/[caseId]", params: { caseId: item.id } });
 
   const remove = async () => {
-    const ok = await confirmDelete(
+    const ok = await confirmDestructive(
       t("caseDetail.deleteTitle"),
       t("caseDetail.deleteBody"),
       t("caseDetail.deleteConfirm"),

@@ -24,7 +24,7 @@ const { bundle } = result;
 console.log(
   `✔ ${file} is valid (version ${bundle.version}: ${bundle.jurisdictions.length} places, ` +
     `${bundle.channels.length} channels, ${bundle.routingRules.length} routing rules, ` +
-    `${bundle.deadlineRules.length} deadline rules)`,
+    `${bundle.deadlineRules.length} deadline rules, ${bundle.legalAid?.length ?? 0} legal aid)`,
 );
 
 const stale = findStaleEntries(bundle, new Date());
