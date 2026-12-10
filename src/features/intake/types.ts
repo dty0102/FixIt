@@ -28,7 +28,7 @@ export type IntakeDraft = {
   subsidy: Subsidy | undefined;
   issues: SelectedIssue[];
   description: string;
-  /** Picker URIs; copied into the case folder when the case is saved (milestone 5). */
+  /** Picker URIs; copied into the case folder when the case is saved (features/cases/files.ts). */
   photos: string[];
   landlord: {
     status: LandlordStatus | undefined;

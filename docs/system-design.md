@@ -143,7 +143,7 @@ Non-emergency issues that are still urgent (no heat in winter, no water, sparkin
 | `/intake/letter` | Your letter | Renter and landlord details, when the problems started, and a live English preview. Built in `features/letter` from the draft; the deadlines it asks for come from `resolveDeadline` |
 | `/intake/deliver` | Send the letter | Email (mail app with the PDF and photos attached; asks "Did you send it?" when the result is unclear or it fell back to `mailto:`), print (PDF with a "Received by" block via the share sheet), or another way |
 | `/intake/proof?mode=print\|other` | Proof of delivery | Mailed or handed over (print), the date, proof photos, or "I don't have proof" (sets `noProof`) |
-| `/case/[caseId]` | Case detail | Timeline, deadline and its source, "Is it fixed?" |
+| `/case/[caseId]` | Case detail | Status, timeline, deadline and its source, photos and proof, "Share the letter". Waiting: "It's fixed". Due: "Is it fixed?" (no → filing). Filing: where to file (channels recomputed from the saved chain, issues and building under the current rules) and "I filed it". Delete. Reminder taps open it |
 | `/file/[caseId]` | 6 · Here's where to file | Primary card plus secondary channels, disclaimer, legal-aid link |
 | `/file/[caseId]/webform` | WebView + copy panel | Never submits; no login storage |
 | `/file/[caseId]/call` | Call script | `tel:` button and a script built from the case |
@@ -172,7 +172,8 @@ stateDiagram-v2
     fixed --> [*]
 ```
 
-- `waiting → due` is evaluated when the app opens (`now ≥ dueAt`), not only when a notification is tapped, so a denied or missed notification doesn't strand a case.
+- `waiting → due` is evaluated when the app opens (`now ≥ dueAt`), not only when a notification is tapped, so a denied or missed notification doesn't strand a case. As built (M5), `due` is never stored: the stored status stays `waiting` and `displayStatus()` shows it as due; "backs out" of filing stores `waiting` again.
+- As built (M5), `draft` cases aren't saved yet: a case is created only once written notice is recorded (from the letter flow or screen 5). Resuming an unsent letter from home is deferred.
 - `noProof: true` is a flag, not a status. The case keeps moving, and the flag is shown on the hand-off screen.
 - A filed case can get a second follow-up reminder. That's optional in v1, with a default of 14 days.
 
@@ -292,7 +293,7 @@ type Case = {
 
 | Key / path | Contents |
 | --- | --- |
-| `cases.v1.index` | Array of case IDs + status, for the home list |
+| `cases.v1.index` | Array of case IDs (the home list reads each case) |
 | `cases.v1.<id>` | One `Case` JSON |
 | `rules.cache` | Last valid remote `RulesBundle` + fetchedAt |
 | `prefs.language` | Same as the Medicaid app |

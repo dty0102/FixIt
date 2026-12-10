@@ -16,7 +16,10 @@
     "startHint": "Opens the repair questions",
     "casesTitle": "Your cases",
     "noCases": "No saved cases yet. Your cases are stored only on this phone.",
-    "changeLanguage": "Change language"
+    "changeLanguage": "Change language",
+    "moreIssues": "+{{count}} more",
+    "deadlineOn": "Deadline {{date}}",
+    "openCase": "Open case: {{issues}}, {{status}}"
   },
   "language": {
     "title": "Choose your language",
@@ -130,11 +133,14 @@
     "next_letter": "We'll write a repair letter to your landlord. Once it's sent, the deadline starts.",
     "next_wait": "We'll save your case and remind you on the deadline.",
     "next_file": "You can file your complaint now.",
-    "comingSoon": "This step is coming in the next update.",
     "home": "Back to home",
     "letterSent": "Letter sent {{date}}",
     "letterNoProof": "No proof of delivery yet. Keep any receipt or reply from your landlord.",
-    "writeLetter": "Write the letter"
+    "writeLetter": "Write the letter",
+    "saveCase": "Save my case",
+    "saveHint": "We'll ask to send you one reminder on the deadline. Your case is stored only on this phone.",
+    "saving": "Saving…",
+    "saveFailed": "We couldn't save your case. Try again."
   },
   "letter": {
     "headerTitle": "Your letter",
@@ -202,5 +208,57 @@
     "choose": "Choose photos",
     "remove": "Remove photo {{number}}",
     "cameraDenied": "Camera access is turned off for this app. You can choose photos from your library instead."
+  },
+  "reminder": {
+    "title": "Is your repair done?",
+    "bodyGuideline": "Your landlord's time to fix {{issue}} ran out today ({{date}}, a common guideline). Tap to say if it's fixed or see where to file.",
+    "bodyLegal": "Your landlord's legal deadline to fix {{issue}} is today ({{date}}). Tap to say if it's fixed or see where to file.",
+    "channelName": "Repair deadlines"
+  },
+  "status": {
+    "waiting": "Waiting",
+    "due": "Deadline passed",
+    "filing": "Ready to file",
+    "filed": "Filed",
+    "fixed": "Fixed"
+  },
+  "caseDetail": {
+    "headerTitle": "Your case",
+    "notFound": "We couldn't find this case. It may have been deleted.",
+    "waitingBody": "Your landlord has until {{date}} to make the repairs.",
+    "reminderOn": "We'll remind you that day.",
+    "reminderOff": "There's no reminder on this phone, so check back here after the deadline.",
+    "fixedEarly": "It's fixed",
+    "dueTitle": "Is it fixed?",
+    "dueBody": "The deadline was {{date}}. Did your landlord make the repairs?",
+    "fixedYes": "Yes, it's fixed",
+    "fixedNo": "No, not fixed",
+    "filingTitle": "Where to file",
+    "filingBody": "File with one of these. Have your letter, photos and proof of delivery ready.",
+    "handoffSoon": "Help writing the email, filling in the form or making the call comes in the next update.",
+    "markFiled": "I filed it",
+    "notNow": "Not now",
+    "filedBody": "You filed a complaint on {{date}}. If the repairs get made, mark the case as fixed.",
+    "fixedBody": "Marked fixed on {{date}}. Good news.",
+    "timelineTitle": "Timeline",
+    "eventNotice_email": "Letter emailed {{date}}",
+    "eventNotice_mail": "Letter mailed {{date}}",
+    "eventNotice_hand": "Letter handed over {{date}}",
+    "eventNotice_other": "Landlord told in writing {{date}}",
+    "eventSaved": "Case saved {{date}}",
+    "eventDeadline": "Landlord's deadline {{date}}",
+    "eventFiled": "Complaint filed {{date}}",
+    "eventFixed": "Fixed {{date}}",
+    "deadlineGuideline": "A common guideline, not the law where you live.",
+    "deadlineLegal": "The legal deadline where you live.",
+    "repairsTitle": "Repairs",
+    "photosTitle": "Photos",
+    "proofTitle": "Proof of delivery",
+    "shareLetter": "Share the letter (PDF)",
+    "delete": "Delete this case",
+    "deleteTitle": "Delete this case?",
+    "deleteBody": "This removes the case, its photos and its reminder from this phone.",
+    "deleteConfirm": "Delete",
+    "cancel": "Cancel"
   }
 }

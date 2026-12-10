@@ -16,7 +16,10 @@
     "startHint": "Abre las preguntas sobre la reparación",
     "casesTitle": "Sus casos",
     "noCases": "Aún no hay casos guardados. Sus casos se guardan solo en este teléfono.",
-    "changeLanguage": "Cambiar idioma"
+    "changeLanguage": "Cambiar idioma",
+    "moreIssues": "+{{count}} más",
+    "deadlineOn": "Plazo: {{date}}",
+    "openCase": "Abrir caso: {{issues}}, {{status}}"
   },
   "language": {
     "title": "Elija su idioma",
@@ -130,11 +133,14 @@
     "next_letter": "Escribiremos una carta de reparación para el dueño. Cuando la envíe, empieza a correr el plazo.",
     "next_wait": "Guardaremos su caso y le recordaremos en la fecha límite.",
     "next_file": "Puede presentar su queja ahora.",
-    "comingSoon": "Este paso llegará en la próxima actualización.",
     "home": "Volver al inicio",
     "letterSent": "Carta enviada el {{date}}",
     "letterNoProof": "Aún no hay prueba de entrega. Guarde cualquier recibo o respuesta del dueño.",
-    "writeLetter": "Escribir la carta"
+    "writeLetter": "Escribir la carta",
+    "saveCase": "Guardar mi caso",
+    "saveHint": "Le pediremos permiso para enviarle un recordatorio el día del plazo. Su caso se guarda solo en este teléfono.",
+    "saving": "Guardando…",
+    "saveFailed": "No pudimos guardar su caso. Intente de nuevo."
   },
   "letter": {
     "headerTitle": "Su carta",
@@ -202,5 +208,57 @@
     "choose": "Elegir fotos",
     "remove": "Quitar foto {{number}}",
     "cameraDenied": "El acceso a la cámara está desactivado para esta aplicación. Puede elegir fotos de su galería."
+  },
+  "reminder": {
+    "title": "¿Ya hicieron la reparación?",
+    "bodyGuideline": "Hoy ({{date}}) se acabó el plazo del dueño para arreglar: {{issue}} (un plazo habitual). Toque para decir si está arreglado o ver dónde presentar una queja.",
+    "bodyLegal": "Hoy ({{date}}) vence el plazo legal del dueño para arreglar: {{issue}}. Toque para decir si está arreglado o ver dónde presentar una queja.",
+    "channelName": "Plazos de reparación"
+  },
+  "status": {
+    "waiting": "En espera",
+    "due": "Plazo vencido",
+    "filing": "Para presentar",
+    "filed": "Presentada",
+    "fixed": "Arreglado"
+  },
+  "caseDetail": {
+    "headerTitle": "Su caso",
+    "notFound": "No encontramos este caso. Puede que se haya borrado.",
+    "waitingBody": "El dueño tiene hasta el {{date}} para hacer las reparaciones.",
+    "reminderOn": "Le recordaremos ese día.",
+    "reminderOff": "No hay recordatorio en este teléfono; vuelva a revisar aquí después del plazo.",
+    "fixedEarly": "Ya está arreglado",
+    "dueTitle": "¿Está arreglado?",
+    "dueBody": "El plazo era el {{date}}. ¿El dueño hizo las reparaciones?",
+    "fixedYes": "Sí, está arreglado",
+    "fixedNo": "No, no está arreglado",
+    "filingTitle": "Dónde presentar la queja",
+    "filingBody": "Presente su queja en uno de estos lugares. Tenga a mano su carta, fotos y prueba de entrega.",
+    "handoffSoon": "La ayuda para escribir el correo, llenar el formulario o hacer la llamada llegará en la próxima actualización.",
+    "markFiled": "Ya la presenté",
+    "notNow": "Ahora no",
+    "filedBody": "Presentó una queja el {{date}}. Si hacen las reparaciones, marque el caso como arreglado.",
+    "fixedBody": "Marcado como arreglado el {{date}}. ¡Buenas noticias!",
+    "timelineTitle": "Historial",
+    "eventNotice_email": "Carta enviada por correo electrónico el {{date}}",
+    "eventNotice_mail": "Carta enviada por correo postal el {{date}}",
+    "eventNotice_hand": "Carta entregada en mano el {{date}}",
+    "eventNotice_other": "Aviso por escrito al dueño el {{date}}",
+    "eventSaved": "Caso guardado el {{date}}",
+    "eventDeadline": "Plazo del dueño: {{date}}",
+    "eventFiled": "Queja presentada el {{date}}",
+    "eventFixed": "Arreglado el {{date}}",
+    "deadlineGuideline": "Un plazo habitual, no la ley donde usted vive.",
+    "deadlineLegal": "El plazo legal donde usted vive.",
+    "repairsTitle": "Reparaciones",
+    "photosTitle": "Fotos",
+    "proofTitle": "Prueba de entrega",
+    "shareLetter": "Compartir la carta (PDF)",
+    "delete": "Borrar este caso",
+    "deleteTitle": "¿Borrar este caso?",
+    "deleteBody": "Esto borra el caso, sus fotos y su recordatorio de este teléfono.",
+    "deleteConfirm": "Borrar",
+    "cancel": "Cancelar"
   }
 }

@@ -4,14 +4,19 @@ import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";
 import { I18nextProvider, useTranslation } from "react-i18next";
 
+import { CasesProvider } from "@/features/cases/CasesProvider";
+import { configureNotifications } from "@/features/reminders/reminders";
+import { useReminderNavigation } from "@/features/reminders/useReminderNavigation";
 import { RulesProvider } from "@/features/rules/RulesProvider";
 import { i18n, initLocalization } from "@/shared/localization";
 import { colors } from "@/shared/theme";
 
 SplashScreen.preventAutoHideAsync();
+configureNotifications();
 
 function RootNavigator() {
   const { t } = useTranslation();
+  useReminderNavigation();
 
   return (
     <>
@@ -31,6 +36,7 @@ function RootNavigator() {
         />
         <Stack.Screen name="intake" options={{ headerShown: false }} />
         <Stack.Screen name="emergency" options={{ title: t("emergencyHelp.title") }} />
+        <Stack.Screen name="case/[caseId]" options={{ title: t("caseDetail.headerTitle") }} />
       </Stack>
     </>
   );
@@ -55,7 +61,9 @@ export default function RootLayout() {
   return (
     <I18nextProvider i18n={i18n}>
       <RulesProvider>
-        <RootNavigator />
+        <CasesProvider>
+          <RootNavigator />
+        </CasesProvider>
       </RulesProvider>
     </I18nextProvider>
   );

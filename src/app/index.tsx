@@ -2,18 +2,25 @@ import { useRouter } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 
+import { CaseCard } from "@/features/cases/components/CaseCard";
+import { useCases } from "@/features/cases/CasesProvider";
+import { displayStatus, sortCases } from "@/features/cases/logic";
+import { useRules } from "@/features/rules/RulesProvider";
 import { AppButton } from "@/shared/components/AppButton";
 import { Screen } from "@/shared/components/Screen";
 import { languageNativeName } from "@/shared/localization";
 import { colors, radii } from "@/shared/theme";
 
 /**
- * Home: start a repair request and see saved cases.
- * Saved cases arrive in milestone 5; until then the list is always empty.
+ * Home: start a repair request and see saved cases, those needing an answer first.
  */
 export default function HomeScreen() {
   const { t, i18n } = useTranslation();
   const router = useRouter();
+  const { bundle } = useRules();
+  const { cases, loaded } = useCases();
+  const now = new Date();
+  const sorted = sortCases(cases, now);
 
   return (
     <Screen scroll>
@@ -47,9 +54,20 @@ export default function HomeScreen() {
         <Text style={styles.sectionTitle} accessibilityRole="header">
           {t("home.casesTitle")}
         </Text>
-        <View style={styles.emptyCard}>
-          <Text style={styles.emptyText}>{t("home.noCases")}</Text>
-        </View>
+        {loaded && sorted.length === 0 ? (
+          <View style={styles.emptyCard}>
+            <Text style={styles.emptyText}>{t("home.noCases")}</Text>
+          </View>
+        ) : null}
+        {sorted.map((item) => (
+          <CaseCard
+            key={item.id}
+            item={item}
+            status={displayStatus(item, now)}
+            bundle={bundle}
+            onPress={() => router.push({ pathname: "/case/[caseId]", params: { caseId: item.id } })}
+          />
+        ))}
       </View>
 
       <Text style={styles.disclaimer}>{t("common.notLegalAdvice")}</Text>

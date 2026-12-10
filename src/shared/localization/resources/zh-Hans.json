@@ -16,7 +16,10 @@
     "startHint": "打开维修问题",
     "casesTitle": "您的案件",
     "noCases": "还没有保存的案件。案件只保存在这部手机上。",
-    "changeLanguage": "更改语言"
+    "changeLanguage": "更改语言",
+    "moreIssues": "另有 {{count}} 项",
+    "deadlineOn": "期限：{{date}}",
+    "openCase": "打开案件：{{issues}}，{{status}}"
   },
   "language": {
     "title": "选择语言",
@@ -130,11 +133,14 @@
     "next_letter": "我们会帮您给房东写一封维修信。信寄出后期限开始计算。",
     "next_wait": "我们会保存您的案件，并在期限到时提醒您。",
     "next_file": "您现在就可以投诉。",
-    "comingSoon": "此步骤将在下次更新中推出。",
     "home": "返回首页",
     "letterSent": "信件已于 {{date}} 发出",
     "letterNoProof": "目前还没有送达证明。请保留任何收据或房东的回复。",
-    "writeLetter": "写信"
+    "writeLetter": "写信",
+    "saveCase": "保存我的案件",
+    "saveHint": "我们会请求在期限当天给您发一条提醒。您的案件只保存在这部手机上。",
+    "saving": "正在保存…",
+    "saveFailed": "无法保存您的案件，请重试。"
   },
   "letter": {
     "headerTitle": "您的信",
@@ -202,5 +208,57 @@
     "choose": "从相册选择",
     "remove": "删除第 {{number}} 张照片",
     "cameraDenied": "此应用的相机权限已关闭。您可以从相册中选择照片。"
+  },
+  "reminder": {
+    "title": "维修完成了吗？",
+    "bodyGuideline": "房东修理“{{issue}}”的期限今天（{{date}}，常见参考期限）已到。点按告诉我们是否已修好，或查看在哪里投诉。",
+    "bodyLegal": "房东修理“{{issue}}”的法定期限是今天（{{date}}）。点按告诉我们是否已修好，或查看在哪里投诉。",
+    "channelName": "维修期限"
+  },
+  "status": {
+    "waiting": "等待中",
+    "due": "已过期限",
+    "filing": "准备投诉",
+    "filed": "已投诉",
+    "fixed": "已修好"
+  },
+  "caseDetail": {
+    "headerTitle": "您的案件",
+    "notFound": "找不到这个案件，可能已被删除。",
+    "waitingBody": "房东须在 {{date}} 前完成维修。",
+    "reminderOn": "我们会在那天提醒您。",
+    "reminderOff": "这部手机上没有设置提醒，请在期限过后回来查看。",
+    "fixedEarly": "已经修好了",
+    "dueTitle": "修好了吗？",
+    "dueBody": "期限是 {{date}}。房东完成维修了吗？",
+    "fixedYes": "是，已修好",
+    "fixedNo": "没有修好",
+    "filingTitle": "在哪里投诉",
+    "filingBody": "请向以下任一部门投诉。准备好您的信件、照片和送达证明。",
+    "handoffSoon": "撰写邮件、填写表格或打电话的帮助将在下次更新中提供。",
+    "markFiled": "我已投诉",
+    "notNow": "暂不",
+    "filedBody": "您已于 {{date}} 投诉。如果维修完成，请将案件标记为已修好。",
+    "fixedBody": "已于 {{date}} 标记为已修好。好消息！",
+    "timelineTitle": "时间线",
+    "eventNotice_email": "信件已于 {{date}} 通过电子邮件发出",
+    "eventNotice_mail": "信件已于 {{date}} 邮寄",
+    "eventNotice_hand": "信件已于 {{date}} 当面交付",
+    "eventNotice_other": "已于 {{date}} 书面通知房东",
+    "eventSaved": "案件于 {{date}} 保存",
+    "eventDeadline": "房东期限：{{date}}",
+    "eventFiled": "已于 {{date}} 投诉",
+    "eventFixed": "于 {{date}} 修好",
+    "deadlineGuideline": "这是常见参考期限，不是您所在地的法律规定。",
+    "deadlineLegal": "这是您所在地的法定期限。",
+    "repairsTitle": "维修项目",
+    "photosTitle": "照片",
+    "proofTitle": "送达证明",
+    "shareLetter": "分享信件（PDF）",
+    "delete": "删除这个案件",
+    "deleteTitle": "删除这个案件？",
+    "deleteBody": "这会从手机上删除该案件、照片和提醒。",
+    "deleteConfirm": "删除",
+    "cancel": "取消"
   }
 }

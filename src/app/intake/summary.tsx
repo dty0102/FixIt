@@ -1,8 +1,9 @@
 import { useRouter } from "expo-router";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 
+import { useCases } from "@/features/cases/CasesProvider";
 import { ChannelCard } from "@/features/handoff/components/ChannelCard";
 import { ScreenTitle } from "@/features/intake/components/ScreenTitle";
 import { useIntake } from "@/features/intake/IntakeProvider";
@@ -18,13 +19,16 @@ import { colors } from "@/shared/theme";
 
 /**
  * End of intake: where to file and the landlord's deadline.
- * With no written notice yet, the next step is the letter; milestone 5 saves the case.
+ * With no written notice yet, the next step is the letter; after that, the renter saves the case.
  */
 export default function SummaryScreen() {
   const { t, i18n } = useTranslation();
   const router = useRouter();
   const { bundle } = useRules();
   const { draft } = useIntake();
+  const { addCaseFromDraft } = useCases();
+  const [saving, setSaving] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
   const lang = i18n.language;
 
   const now = useMemo(() => new Date(), []);
@@ -32,6 +36,24 @@ export default function SummaryScreen() {
   const urgent = new Set(urgentIssues(bundle, draft, now));
   const place = bundle.jurisdictions.find((j) => j.id === summary.chain[0]);
   const [primary, ...others] = summary.routing.matches;
+
+  const save = async () => {
+    setSaving(true);
+    setSaveFailed(false);
+    try {
+      const result = await addCaseFromDraft(draft);
+      if (!result) {
+        setSaveFailed(true);
+        return;
+      }
+      router.dismissTo("/");
+      router.push({ pathname: "/case/[caseId]", params: { caseId: result.item.id } });
+    } catch {
+      setSaveFailed(true);
+    } finally {
+      setSaving(false);
+    }
+  };
 
   const issueLabel = (id: string) => {
     const issue = bundle.issues.find((i) => i.id === id);
@@ -46,7 +68,13 @@ export default function SummaryScreen() {
         <>
           {summary.nextStep === "letter" ? (
             <AppButton label={t("summary.writeLetter")} onPress={() => router.push("/intake/letter")} />
-          ) : null}
+          ) : (
+            <AppButton
+              label={t(saving ? "summary.saving" : "summary.saveCase")}
+              disabled={saving}
+              onPress={() => void save()}
+            />
+          )}
           <AppButton label={t("summary.home")} variant="secondary" onPress={() => router.dismissTo("/")} />
         </>
       }
@@ -122,7 +150,8 @@ export default function SummaryScreen() {
         ) : null}
         {draft.letter.sent && draft.letter.noProof ? <InfoBox tone="warning">{t("summary.letterNoProof")}</InfoBox> : null}
         <Text style={styles.text}>{t(`summary.next_${summary.nextStep}`)}</Text>
-        {summary.nextStep !== "letter" ? <Text style={styles.muted}>{t("summary.comingSoon")}</Text> : null}
+        {summary.nextStep !== "letter" ? <Text style={styles.muted}>{t("summary.saveHint")}</Text> : null}
+        {saveFailed ? <InfoBox tone="danger">{t("summary.saveFailed")}</InfoBox> : null}
       </View>
 
       <Text style={styles.disclaimer}>{t("common.notLegalAdvice")}</Text>
