@@ -181,6 +181,8 @@ stateDiagram-v2
 
 ### 5.1 Rules bundle (`data/rules/v1.json`, also served remotely)
 
+The source of truth is `src/features/routing/types.ts`; this is a summary.
+
 ```ts
 type RulesBundle = {
   schemaVersion: 1;
@@ -199,18 +201,21 @@ type Jurisdiction = {
   name: string;
   level: "world" | "country" | "state" | "county" | "city";
   parent: string | null;        // "us-nj-hudson" → "us-nj" → "us" → "world"
-  match?: { stateFips?: string; countyFips?: string[]; countySubFips?: string[]; postalCodes?: string[] };
+  match?: { stateGeoids?: string[]; countyGeoids?: string[]; countySubGeoids?: string[] };  // Census GEOIDs
 };
 
 type Issue = {
   id: "heat" | "hot_water" | "no_water_leak" | "mold" | "pests" | "rats" | "lead_paint" | "electrical"
     | "gas" | "door_lock" | "smoke_co" | "windows" | "elevator" | "ceilings_walls_floors" | "common_areas" | "other";
-  labelKey: string;             // i18n key
+  label: LocalizedText;
   icon: string;
   emergency: "always" | "never" | "heat_season" | "by_followup";
-  followUps: { id: string; labelKey: string; options: { id: string; labelKey: string; emergency?: boolean }[] }[];
-  skipToEmergency?: boolean;    // gas, fire
+  followUps: { id: string; question: LocalizedText;
+    options: { id: string; label: LocalizedText; emergency?: boolean; callEmergencyServices?: boolean }[] }[];
 };
+
+// Text lives in the bundle, not the app's translation files, so a new channel needs no app release.
+type LocalizedText = { en: string; es?: string; "zh-Hans"?: string };
 
 type Channel = {
   id: string;                   // "nyc-311-hpd"
@@ -218,9 +223,8 @@ type Channel = {
   submitType: "email" | "web_form" | "phone" | "pdf" | "api";
   url?: string; phone?: string; tty?: string; email?: string;
   languages: string[];
-  prepare: string[];            // i18n keys: "what to have ready"
-  whatNext: string;             // i18n key
-  emailTemplate?: string; callScript?: string;
+  prepare: LocalizedText[];     // "what to have ready"
+  whatNext: LocalizedText;
   fieldMap?: Record<string, string>;            // reserved for the auto-fill pilot; unused in v1
   placeholder?: "boardOfHealth" | "codeEnforcement";
   verified: boolean; lastVerified: string;      // ISO date
@@ -228,13 +232,13 @@ type Channel = {
 
 type RoutingRule = {
   jurisdiction: string; issues: Issue["id"][] | "*";
-  conditions: { minUnits?: number; maxUnits?: number; ownerOccupied?: boolean; subsidy?: Subsidy };
+  conditions: { minUnits?: number; maxUnits?: number; ownerOccupied?: boolean; subsidy?: Subsidy | Subsidy[] };
   channel: string; step: "file" | "escalate"; priority: number;   // lower wins
 };
 
 type DeadlineRule = {
   jurisdiction: string; issues: Issue["id"][] | "*";
-  conditions: { emergency?: boolean; minUnits?: number; subsidy?: Subsidy };
+  conditions: { emergency?: boolean; minUnits?: number; maxUnits?: number; subsidy?: Subsidy | Subsidy[] };
   duration: number; unit: "hours" | "calendar_days" | "business_days";
   clockStarts: "notice_sent" | "notice_received";
   source: string | null; lastVerified: string; fallback: boolean;
@@ -242,6 +246,16 @@ type DeadlineRule = {
 
 type Subsidy = "none" | "nycha" | "section8" | "hud" | "unknown";
 ```
+
+What the v1 data holds:
+
+| Area | Data | Verified? |
+| --- | --- | --- |
+| New York City | 311 → HPD (online, then phone) for private rentals, including Section 8 and HUD; NYCHA for public housing | HPD yes; NYCHA no |
+| New Jersey, statewide | Heat and hot water → local board of health; 3+ units → DCA Bureau of Housing Inspection (email, then phone); 1–2 units → town code enforcement; HUD-subsidized → HUD NJ office | Yes, from the official pages |
+| New Jersey towns | Jersey City code enforcement → Office of Code Compliance. Newark, Paterson and Elizabeth are in the place list, with no offices yet | Jersey City yes; others not yet researched |
+| Deadlines | Only the `world` fallback pair (24 hours / 14 days). No place-specific deadline is verified yet | Fallback |
+| Heat season | NYC Oct 1–May 31, NJ Oct 1–May 1, world default Oct 1–May 31 | NJ dates and the GEOIDs for the four NJ cities still need checking against official sources |
 
 ### 5.2 Case (on the phone)
 
@@ -251,7 +265,7 @@ type Case = {
   rulesVersion: string;                           // the bundle used to route it
   address: { line1: string; unit?: string; city: string; state: string; zip: string; lat?: number; lng?: number };
   jurisdictionChain: string[];                    // most to least specific
-  building: { units: 1 | 2 | 3; ownerOccupied: boolean | null; subsidy: Subsidy };
+  building: { units: 1 | 2 | 3 | null; ownerOccupied: boolean | null; subsidy: Subsidy };  // 3 = "3 or more"; null = not sure
   issues: { id: Issue["id"]; followUps: Record<string, string>; startedOn?: string }[];
   description?: string; photos: string[];          // file URIs in the app documents dir
   emergency: boolean;
@@ -287,23 +301,23 @@ Storage uses the existing wrapper pattern (`src/shared/storage`, AsyncStorage wi
 
 ### 6.1 Channel routing: "most specific matching place wins"
 1. `chain = [city?, county, state, country, world]` from §7.
-2. For each level, from most to least specific: take the rules with `rule.jurisdiction === level.id`, whose issues match, and whose conditions all hold. Unknown building facts (`subsidy: "unknown"`, `ownerOccupied: null`) don't satisfy a condition that names them.
-3. Stop at the first level with matches. Sort by `priority` ascending. The first one is **primary**; the rest, deduplicated by channel, are **secondary**.
+2. For each level, from most to least specific: take the rules with `rule.jurisdiction === level.id`, whose issues match, and whose conditions hold. A condition on a fact the renter wasn't sure of (`units: null`, `subsidy: "unknown"`, `ownerOccupied: null`) still matches, but the match is marked **uncertain** with the facts it depends on. The UI then says, for example, "this depends on how many units your building has".
+3. Stop at the first level with matches. Sort: `file` before `escalate`, certain before uncertain, lower `priority`, then more issues covered. The first one is **primary**; the rest, deduplicated by channel, are **secondary**.
 4. Resolve placeholders: a `placeholder` channel is swapped for `localOffices[town][placeholder]`. If that is missing, use the `townHall` office. If that is missing too, use a generic "Call your town hall" card.
 5. No match at any level → fallback card: "Write to your landlord (done), then call your town hall or local housing office."
 6. Multiple issues: route each issue, then group by channel. One filing can cover several issues.
 
-Example (NJ, from the design doc): a Jersey City HUD building with heat matches all four NJ rules at the `us-nj` level. HUD (priority 0) is primary; the local board of health (1) and DCA BHI (2) are secondary.
+Example (NJ, from the design doc): a 3+ unit HUD building in Jersey City with no heat matches three NJ rules at the `us-nj` level. HUD (priority 0) is primary; the local board of health (1) and DCA BHI (2) are secondary. Jersey City has no board of health entry yet, so that card becomes "Call your town hall".
 
 ### 6.2 Deadline
-Use the same walk over `deadlineRules` with `{emergency, units, subsidy}`. The `world` rules (24 hours if emergency, 14 calendar days otherwise, `fallback: true`) mean every address gets a deadline.
+Use the same walk over `deadlineRules` with `{emergency, units, subsidy}`. Unlike routing, a deadline rule that depends on a fact the renter wasn't sure of is skipped, so the app never states a legal deadline it can't be sure applies. The `world` rules (24 hours if emergency, 14 calendar days otherwise, `fallback: true`) mean every address gets a deadline.
 - `start = notice.sentOn`. If `clockStarts === "notice_received"`: use `receivedOn` if known; otherwise add `MAIL_DAYS` (5) for printed-and-mailed letters, and nothing for email or hand delivery.
 - `business_days` skips Saturday and Sunday. Holidays are out of scope for v1.
 - If there are several issues, the earliest `dueAt` wins, and the reminder names that issue.
 - Reminder copy: if `isFallback`, "a common guideline"; otherwise "the legal deadline in your state".
 
 ### 6.3 Emergency
-`emergency = any issue where (always) or (by_followup and the chosen option is an emergency) or (heat_season and today is inside seasons.heat for the most specific jurisdiction that has one)`. Gas or fire → `/emergency` before anything is saved.
+`emergency = any issue where (always) or (by_followup and the chosen option is an emergency) or (heat_season and today is inside seasons.heat for the most specific jurisdiction that has one)`. Emergency is worked out per issue, so each issue gets the right deadline. An option with `callEmergencyServices` (smelling gas), or a "fire" answer on screen 4, goes to `/emergency` before anything is saved.
 
 ---
 

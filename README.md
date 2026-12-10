@@ -24,6 +24,8 @@ npx expo start
 ```bash
 npx tsc --noEmit
 npx expo lint
+npm test                  # unit tests (routing engine)
+npm run validate-rules    # check data/rules/v1.json before shipping or publishing it
 ```
 
 ## Layout
@@ -33,7 +35,10 @@ npx expo lint
 | `src/app/` | Routes only |
 | `src/features/` | Feature modules (routing, intake, letter, cases, reminders, handoff) |
 | `src/shared/` | Components, theme, storage, localization |
+| `data/rules/` | Routing rules bundle: places, issues, channels, routing and deadline rules |
+| `scripts/` | `validate-rules.ts` |
 
 ## Status
 
-Milestone 1 (scaffold): home screen, language picker, placeholder for intake screen 1.
+- Milestone 1 (scaffold): home screen, language picker, placeholder for intake screen 1.
+- Milestone 2 (routing): `src/features/routing` routes an address and issues to a filing channel and works out the landlord's deadline; `data/rules/v1.json` covers New York City and New Jersey. Not wired into screens yet.

@@ -1,0 +1,1104 @@
+{
+  "schemaVersion": 1,
+  "version": "2026-12-10.1",
+  "jurisdictions": [
+    {
+      "id": "world",
+      "name": "Everywhere else",
+      "level": "world",
+      "parent": null
+    },
+    {
+      "id": "us",
+      "name": "United States",
+      "level": "country",
+      "parent": "world"
+    },
+    {
+      "id": "us-ny",
+      "name": "New York",
+      "level": "state",
+      "parent": "us",
+      "match": {
+        "stateGeoids": [
+          "36"
+        ]
+      }
+    },
+    {
+      "id": "us-ny-nyc",
+      "name": "New York City",
+      "level": "city",
+      "parent": "us-ny",
+      "match": {
+        "countyGeoids": [
+          "36005",
+          "36047",
+          "36061",
+          "36081",
+          "36085"
+        ]
+      }
+    },
+    {
+      "id": "us-nj",
+      "name": "New Jersey",
+      "level": "state",
+      "parent": "us",
+      "match": {
+        "stateGeoids": [
+          "34"
+        ]
+      }
+    },
+    {
+      "id": "us-nj-essex",
+      "name": "Essex County",
+      "level": "county",
+      "parent": "us-nj",
+      "match": {
+        "countyGeoids": [
+          "34013"
+        ]
+      }
+    },
+    {
+      "id": "us-nj-hudson",
+      "name": "Hudson County",
+      "level": "county",
+      "parent": "us-nj",
+      "match": {
+        "countyGeoids": [
+          "34017"
+        ]
+      }
+    },
+    {
+      "id": "us-nj-passaic",
+      "name": "Passaic County",
+      "level": "county",
+      "parent": "us-nj",
+      "match": {
+        "countyGeoids": [
+          "34031"
+        ]
+      }
+    },
+    {
+      "id": "us-nj-union",
+      "name": "Union County",
+      "level": "county",
+      "parent": "us-nj",
+      "match": {
+        "countyGeoids": [
+          "34039"
+        ]
+      }
+    },
+    {
+      "id": "us-nj-jersey-city",
+      "name": "Jersey City",
+      "level": "city",
+      "parent": "us-nj-hudson",
+      "match": {
+        "countySubGeoids": [
+          "3401736000"
+        ]
+      }
+    },
+    {
+      "id": "us-nj-newark",
+      "name": "Newark",
+      "level": "city",
+      "parent": "us-nj-essex",
+      "match": {
+        "countySubGeoids": [
+          "3401351000"
+        ]
+      }
+    },
+    {
+      "id": "us-nj-paterson",
+      "name": "Paterson",
+      "level": "city",
+      "parent": "us-nj-passaic",
+      "match": {
+        "countySubGeoids": [
+          "3403157000"
+        ]
+      }
+    },
+    {
+      "id": "us-nj-elizabeth",
+      "name": "Elizabeth",
+      "level": "city",
+      "parent": "us-nj-union",
+      "match": {
+        "countySubGeoids": [
+          "3403921000"
+        ]
+      }
+    }
+  ],
+  "issues": [
+    {
+      "id": "heat",
+      "label": {
+        "en": "Heat",
+        "es": "Calefacción",
+        "zh-Hans": "暖气"
+      },
+      "icon": "heat",
+      "emergency": "heat_season",
+      "followUps": [
+        {
+          "id": "heat_level",
+          "question": {
+            "en": "No heat at all, or not enough heat?",
+            "es": "¿No hay nada de calefacción o no es suficiente?",
+            "zh-Hans": "完全没有暖气，还是暖气不够？"
+          },
+          "options": [
+            {
+              "id": "none",
+              "label": {
+                "en": "No heat at all",
+                "es": "Nada de calefacción",
+                "zh-Hans": "完全没有暖气"
+              }
+            },
+            {
+              "id": "not_enough",
+              "label": {
+                "en": "Not enough heat",
+                "es": "No es suficiente",
+                "zh-Hans": "暖气不够"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hot_water",
+      "label": {
+        "en": "Hot water",
+        "es": "Agua caliente",
+        "zh-Hans": "热水"
+      },
+      "icon": "hot_water",
+      "emergency": "by_followup",
+      "followUps": [
+        {
+          "id": "hot_water_level",
+          "question": {
+            "en": "No hot water at all, or not hot enough?",
+            "es": "¿No hay nada de agua caliente o no sale bastante caliente?",
+            "zh-Hans": "完全没有热水，还是水不够热？"
+          },
+          "options": [
+            {
+              "id": "none",
+              "label": {
+                "en": "No hot water at all",
+                "es": "Nada de agua caliente",
+                "zh-Hans": "完全没有热水"
+              },
+              "emergency": true
+            },
+            {
+              "id": "not_enough",
+              "label": {
+                "en": "Not hot enough or on and off",
+                "es": "No sale bastante caliente o va y viene",
+                "zh-Hans": "不够热或时有时无"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no_water_leak",
+      "label": {
+        "en": "No water or a leak",
+        "es": "Sin agua o una fuga",
+        "zh-Hans": "停水或漏水"
+      },
+      "icon": "water",
+      "emergency": "by_followup",
+      "followUps": [
+        {
+          "id": "water_problem",
+          "question": {
+            "en": "What is happening?",
+            "es": "¿Qué está pasando?",
+            "zh-Hans": "具体是什么情况？"
+          },
+          "options": [
+            {
+              "id": "no_water",
+              "label": {
+                "en": "No water at all",
+                "es": "No hay agua",
+                "zh-Hans": "完全没有水"
+              },
+              "emergency": true
+            },
+            {
+              "id": "major_leak",
+              "label": {
+                "en": "Water is pouring or flooding",
+                "es": "Sale mucha agua o se está inundando",
+                "zh-Hans": "大量漏水或水浸"
+              },
+              "emergency": true
+            },
+            {
+              "id": "slow_leak",
+              "label": {
+                "en": "A drip or slow leak",
+                "es": "Un goteo o una fuga lenta",
+                "zh-Hans": "滴水或缓慢渗漏"
+              }
+            },
+            {
+              "id": "clog",
+              "label": {
+                "en": "A clogged sink, tub or toilet",
+                "es": "Un lavabo, bañera o inodoro tapado",
+                "zh-Hans": "水槽、浴缸或马桶堵塞"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mold",
+      "label": {
+        "en": "Mold",
+        "es": "Moho",
+        "zh-Hans": "霉菌"
+      },
+      "icon": "mold",
+      "emergency": "never",
+      "followUps": []
+    },
+    {
+      "id": "pests",
+      "label": {
+        "en": "Mice, roaches or bed bugs",
+        "es": "Ratones, cucarachas o chinches",
+        "zh-Hans": "老鼠、蟑螂或臭虫"
+      },
+      "icon": "bug",
+      "emergency": "never",
+      "followUps": [
+        {
+          "id": "pest_type",
+          "question": {
+            "en": "Which pests?",
+            "es": "¿Qué plaga?",
+            "zh-Hans": "哪种害虫？"
+          },
+          "options": [
+            {
+              "id": "mice",
+              "label": {
+                "en": "Mice",
+                "es": "Ratones",
+                "zh-Hans": "老鼠"
+              }
+            },
+            {
+              "id": "roaches",
+              "label": {
+                "en": "Roaches",
+                "es": "Cucarachas",
+                "zh-Hans": "蟑螂"
+              }
+            },
+            {
+              "id": "bed_bugs",
+              "label": {
+                "en": "Bed bugs",
+                "es": "Chinches",
+                "zh-Hans": "臭虫"
+              }
+            },
+            {
+              "id": "other",
+              "label": {
+                "en": "Something else",
+                "es": "Otra cosa",
+                "zh-Hans": "其他"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rats",
+      "label": {
+        "en": "Rats",
+        "es": "Ratas",
+        "zh-Hans": "大老鼠"
+      },
+      "icon": "rat",
+      "emergency": "never",
+      "followUps": []
+    },
+    {
+      "id": "lead_paint",
+      "label": {
+        "en": "Peeling paint (lead)",
+        "es": "Pintura descascarada (plomo)",
+        "zh-Hans": "油漆剥落（含铅）"
+      },
+      "icon": "paint",
+      "emergency": "never",
+      "followUps": [
+        {
+          "id": "child_under_6",
+          "question": {
+            "en": "Does a child under 6 live or spend time here?",
+            "es": "¿Vive o pasa tiempo aquí un niño menor de 6 años?",
+            "zh-Hans": "是否有6岁以下儿童在此居住或停留？"
+          },
+          "options": [
+            {
+              "id": "yes",
+              "label": {
+                "en": "Yes",
+                "es": "Sí",
+                "zh-Hans": "是"
+              }
+            },
+            {
+              "id": "no",
+              "label": {
+                "en": "No",
+                "es": "No",
+                "zh-Hans": "否"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electrical",
+      "label": {
+        "en": "Electrical",
+        "es": "Electricidad",
+        "zh-Hans": "电路"
+      },
+      "icon": "electric",
+      "emergency": "by_followup",
+      "followUps": [
+        {
+          "id": "electrical_problem",
+          "question": {
+            "en": "What is happening?",
+            "es": "¿Qué está pasando?",
+            "zh-Hans": "具体是什么情况？"
+          },
+          "options": [
+            {
+              "id": "sparking",
+              "label": {
+                "en": "Sparks, burning smell or exposed wires",
+                "es": "Chispas, olor a quemado o cables expuestos",
+                "zh-Hans": "有火花、焦味或电线外露"
+              },
+              "emergency": true
+            },
+            {
+              "id": "no_power",
+              "label": {
+                "en": "No power in the apartment",
+                "es": "No hay electricidad en el apartamento",
+                "zh-Hans": "整个住处停电"
+              },
+              "emergency": true
+            },
+            {
+              "id": "outlet_light",
+              "label": {
+                "en": "An outlet or light doesn't work",
+                "es": "Un enchufe o una luz no funciona",
+                "zh-Hans": "插座或灯不工作"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gas",
+      "label": {
+        "en": "Gas",
+        "es": "Gas",
+        "zh-Hans": "燃气"
+      },
+      "icon": "gas",
+      "emergency": "by_followup",
+      "followUps": [
+        {
+          "id": "gas_problem",
+          "question": {
+            "en": "Do you smell gas right now?",
+            "es": "¿Huele a gas ahora mismo?",
+            "zh-Hans": "您现在闻到燃气味吗？"
+          },
+          "options": [
+            {
+              "id": "smell_gas",
+              "label": {
+                "en": "Yes, I smell gas",
+                "es": "Sí, huele a gas",
+                "zh-Hans": "是，闻到燃气味"
+              },
+              "callEmergencyServices": true
+            },
+            {
+              "id": "no_service",
+              "label": {
+                "en": "No, but the gas or stove doesn't work",
+                "es": "No, pero el gas o la estufa no funciona",
+                "zh-Hans": "没有，但燃气或炉灶不能用"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "door_lock",
+      "label": {
+        "en": "Broken door or lock",
+        "es": "Puerta o cerradura rota",
+        "zh-Hans": "门或锁坏了"
+      },
+      "icon": "lock",
+      "emergency": "by_followup",
+      "followUps": [
+        {
+          "id": "door_problem",
+          "question": {
+            "en": "Can the door be locked?",
+            "es": "¿Se puede cerrar con llave la puerta?",
+            "zh-Hans": "门还能锁上吗？"
+          },
+          "options": [
+            {
+              "id": "wont_lock",
+              "label": {
+                "en": "No, it won't lock",
+                "es": "No, no cierra con llave",
+                "zh-Hans": "不能，锁不上"
+              },
+              "emergency": true
+            },
+            {
+              "id": "damaged",
+              "label": {
+                "en": "It locks but is damaged",
+                "es": "Cierra, pero está dañada",
+                "zh-Hans": "能锁，但有损坏"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smoke_co",
+      "label": {
+        "en": "Smoke or CO detector missing",
+        "es": "Falta detector de humo o de CO",
+        "zh-Hans": "缺少烟雾或一氧化碳报警器"
+      },
+      "icon": "alarm",
+      "emergency": "never",
+      "followUps": []
+    },
+    {
+      "id": "windows",
+      "label": {
+        "en": "Windows or window guards",
+        "es": "Ventanas o protectores de ventana",
+        "zh-Hans": "窗户或窗户护栏"
+      },
+      "icon": "window",
+      "emergency": "never",
+      "followUps": []
+    },
+    {
+      "id": "elevator",
+      "label": {
+        "en": "Elevator",
+        "es": "Ascensor",
+        "zh-Hans": "电梯"
+      },
+      "icon": "elevator",
+      "emergency": "never",
+      "followUps": []
+    },
+    {
+      "id": "ceilings_walls_floors",
+      "label": {
+        "en": "Ceilings, walls or floors",
+        "es": "Techos, paredes o pisos",
+        "zh-Hans": "天花板、墙壁或地板"
+      },
+      "icon": "wall",
+      "emergency": "never",
+      "followUps": []
+    },
+    {
+      "id": "common_areas",
+      "label": {
+        "en": "Hallways and common areas",
+        "es": "Pasillos y áreas comunes",
+        "zh-Hans": "走廊和公共区域"
+      },
+      "icon": "building",
+      "emergency": "never",
+      "followUps": []
+    },
+    {
+      "id": "other",
+      "label": {
+        "en": "Something else",
+        "es": "Otra cosa",
+        "zh-Hans": "其他问题"
+      },
+      "icon": "more",
+      "emergency": "never",
+      "followUps": []
+    }
+  ],
+  "channels": [
+    {
+      "id": "nyc-311-hpd",
+      "agency": "NYC Department of Housing Preservation and Development (HPD), via 311",
+      "submitType": "web_form",
+      "languages": [
+        "en",
+        "es",
+        "zh-Hans"
+      ],
+      "prepare": [
+        {
+          "en": "Your address and apartment number",
+          "es": "Su dirección y número de apartamento",
+          "zh-Hans": "您的地址和门牌号"
+        },
+        {
+          "en": "What is broken and when it started",
+          "es": "Qué está roto y desde cuándo",
+          "zh-Hans": "哪里坏了，从什么时候开始"
+        },
+        {
+          "en": "The date you told your landlord in writing, and a copy of the letter",
+          "es": "La fecha en que le avisó por escrito al dueño y una copia de la carta",
+          "zh-Hans": "您书面通知房东的日期和信件副本"
+        },
+        {
+          "en": "Photos of the problem",
+          "es": "Fotos del problema",
+          "zh-Hans": "问题的照片"
+        }
+      ],
+      "whatNext": {
+        "en": "HPD calls you to check the problem is still there, then sends an inspector if it is. Heat and hot water violations must be fixed right away; other violations have deadlines from 24 hours to 90 days depending on how serious they are. Save your complaint number.",
+        "es": "HPD le llamará para confirmar que el problema sigue y, si es así, enviará un inspector. Las violaciones de calefacción y agua caliente deben corregirse de inmediato; las demás tienen plazos de 24 horas a 90 días según su gravedad. Guarde su número de queja.",
+        "zh-Hans": "HPD会打电话确认问题是否仍然存在，如仍存在会派检查员上门。暖气和热水违规必须立即修复；其他违规根据严重程度有24小时到90天的期限。请保存您的投诉编号。"
+      },
+      "verified": true,
+      "lastVerified": "2026-12-09",
+      "url": "https://portal.311.nyc.gov/",
+      "phone": "311",
+      "tty": "212-504-4115"
+    },
+    {
+      "id": "nyc-311-phone",
+      "agency": "NYC 311 (phone)",
+      "submitType": "phone",
+      "languages": [
+        "en",
+        "es",
+        "zh-Hans"
+      ],
+      "prepare": [
+        {
+          "en": "Your address and apartment number",
+          "es": "Su dirección y número de apartamento",
+          "zh-Hans": "您的地址和门牌号"
+        },
+        {
+          "en": "What is broken and when it started",
+          "es": "Qué está roto y desde cuándo",
+          "zh-Hans": "哪里坏了，从什么时候开始"
+        },
+        {
+          "en": "The date you told your landlord in writing, and a copy of the letter",
+          "es": "La fecha en que le avisó por escrito al dueño y una copia de la carta",
+          "zh-Hans": "您书面通知房东的日期和信件副本"
+        },
+        {
+          "en": "Photos of the problem",
+          "es": "Fotos del problema",
+          "zh-Hans": "问题的照片"
+        }
+      ],
+      "whatNext": {
+        "en": "HPD calls you to check the problem is still there, then sends an inspector if it is. Heat and hot water violations must be fixed right away; other violations have deadlines from 24 hours to 90 days depending on how serious they are. Save your complaint number.",
+        "es": "HPD le llamará para confirmar que el problema sigue y, si es así, enviará un inspector. Las violaciones de calefacción y agua caliente deben corregirse de inmediato; las demás tienen plazos de 24 horas a 90 días según su gravedad. Guarde su número de queja.",
+        "zh-Hans": "HPD会打电话确认问题是否仍然存在，如仍存在会派检查员上门。暖气和热水违规必须立即修复；其他违规根据严重程度有24小时到90天的期限。请保存您的投诉编号。"
+      },
+      "verified": true,
+      "lastVerified": "2026-12-09",
+      "phone": "311",
+      "tty": "212-504-4115"
+    },
+    {
+      "id": "nycha",
+      "agency": "New York City Housing Authority (NYCHA)",
+      "submitType": "phone",
+      "languages": [
+        "en",
+        "es",
+        "zh-Hans"
+      ],
+      "prepare": [
+        {
+          "en": "Your address and apartment number",
+          "es": "Su dirección y número de apartamento",
+          "zh-Hans": "您的地址和门牌号"
+        },
+        {
+          "en": "What is broken and when it started",
+          "es": "Qué está roto y desde cuándo",
+          "zh-Hans": "哪里坏了，从什么时候开始"
+        },
+        {
+          "en": "Photos of the problem",
+          "es": "Fotos del problema",
+          "zh-Hans": "问题的照片"
+        }
+      ],
+      "whatNext": {
+        "en": "NYCHA handles repairs in public housing; HPD does not. Ask for a work order number and write it down.",
+        "es": "NYCHA se encarga de las reparaciones en la vivienda pública; HPD no. Pida un número de orden de trabajo y anótelo.",
+        "zh-Hans": "公共住房的维修由NYCHA负责，HPD不负责。请索取工单号码并记下来。"
+      },
+      "verified": false,
+      "lastVerified": "2026-12-09"
+    },
+    {
+      "id": "nj-dca-bhi",
+      "agency": "NJ Department of Community Affairs, Bureau of Housing Inspection",
+      "submitType": "email",
+      "languages": [
+        "en"
+      ],
+      "prepare": [
+        {
+          "en": "Your address and apartment number",
+          "es": "Su dirección y número de apartamento",
+          "zh-Hans": "您的地址和门牌号"
+        },
+        {
+          "en": "What is broken and when it started",
+          "es": "Qué está roto y desde cuándo",
+          "zh-Hans": "哪里坏了，从什么时候开始"
+        },
+        {
+          "en": "The date you told your landlord in writing, and a copy of the letter",
+          "es": "La fecha en que le avisó por escrito al dueño y una copia de la carta",
+          "zh-Hans": "您书面通知房东的日期和信件副本"
+        },
+        {
+          "en": "Photos of the problem",
+          "es": "Fotos del problema",
+          "zh-Hans": "问题的照片"
+        }
+      ],
+      "whatNext": {
+        "en": "The Bureau inspects buildings with 3 or more rental units for housing code violations. Keep a copy of your email and any reply.",
+        "es": "La Oficina inspecciona edificios con 3 o más unidades de alquiler por violaciones del código de vivienda. Guarde una copia de su correo y de cualquier respuesta.",
+        "zh-Hans": "该局负责检查3户及以上出租单元建筑的住房法规违规情况。请保留您的邮件及任何回复的副本。"
+      },
+      "verified": true,
+      "lastVerified": "2026-12-09",
+      "email": "BHIInspections@dca.nj.gov",
+      "phone": "609-633-6227"
+    },
+    {
+      "id": "nj-dca-bhi-phone",
+      "agency": "NJ Department of Community Affairs, Bureau of Housing Inspection (phone)",
+      "submitType": "phone",
+      "languages": [
+        "en"
+      ],
+      "prepare": [
+        {
+          "en": "Your address and apartment number",
+          "es": "Su dirección y número de apartamento",
+          "zh-Hans": "您的地址和门牌号"
+        },
+        {
+          "en": "What is broken and when it started",
+          "es": "Qué está roto y desde cuándo",
+          "zh-Hans": "哪里坏了，从什么时候开始"
+        },
+        {
+          "en": "The date you told your landlord in writing, and a copy of the letter",
+          "es": "La fecha en que le avisó por escrito al dueño y una copia de la carta",
+          "zh-Hans": "您书面通知房东的日期和信件副本"
+        },
+        {
+          "en": "Photos of the problem",
+          "es": "Fotos del problema",
+          "zh-Hans": "问题的照片"
+        }
+      ],
+      "whatNext": {
+        "en": "The Bureau inspects buildings with 3 or more rental units for housing code violations. Write down who you spoke to and when.",
+        "es": "La Oficina inspecciona edificios con 3 o más unidades de alquiler por violaciones del código de vivienda. Anote con quién habló y cuándo.",
+        "zh-Hans": "该局负责检查3户及以上出租单元建筑的住房法规违规情况。请记下与您通话的人和时间。"
+      },
+      "verified": true,
+      "lastVerified": "2026-12-09",
+      "phone": "609-633-6227"
+    },
+    {
+      "id": "hud-nj-office",
+      "agency": "U.S. Department of Housing and Urban Development (HUD), New Jersey office, Newark",
+      "submitType": "phone",
+      "languages": [
+        "en"
+      ],
+      "prepare": [
+        {
+          "en": "Your address and apartment number",
+          "es": "Su dirección y número de apartamento",
+          "zh-Hans": "您的地址和门牌号"
+        },
+        {
+          "en": "What is broken and when it started",
+          "es": "Qué está roto y desde cuándo",
+          "zh-Hans": "哪里坏了，从什么时候开始"
+        },
+        {
+          "en": "The date you told your landlord in writing, and a copy of the letter",
+          "es": "La fecha en que le avisó por escrito al dueño y una copia de la carta",
+          "zh-Hans": "您书面通知房东的日期和信件副本"
+        },
+        {
+          "en": "Your landlord's or managing agent's name",
+          "es": "El nombre del dueño o del administrador",
+          "zh-Hans": "房东或物业管理人的姓名"
+        }
+      ],
+      "whatNext": {
+        "en": "HUD oversees HUD-subsidized buildings. Ask how your complaint will be followed up and write down who you spoke to.",
+        "es": "HUD supervisa los edificios subsidiados por HUD. Pregunte cómo darán seguimiento a su queja y anote con quién habló.",
+        "zh-Hans": "HUD负责监管HUD补贴的建筑。请询问投诉将如何跟进，并记下与您通话的人。"
+      },
+      "verified": true,
+      "lastVerified": "2026-12-09",
+      "phone": "973-622-7900"
+    },
+    {
+      "id": "local-board-of-health",
+      "agency": "Your town's local board of health",
+      "submitType": "phone",
+      "languages": [
+        "en"
+      ],
+      "prepare": [
+        {
+          "en": "Your address and apartment number",
+          "es": "Su dirección y número de apartamento",
+          "zh-Hans": "您的地址和门牌号"
+        },
+        {
+          "en": "What is broken and when it started",
+          "es": "Qué está roto y desde cuándo",
+          "zh-Hans": "哪里坏了，从什么时候开始"
+        },
+        {
+          "en": "The date you told your landlord in writing, and a copy of the letter",
+          "es": "La fecha en que le avisó por escrito al dueño y una copia de la carta",
+          "zh-Hans": "您书面通知房东的日期和信件副本"
+        },
+        {
+          "en": "Photos of the problem",
+          "es": "Fotos del problema",
+          "zh-Hans": "问题的照片"
+        }
+      ],
+      "whatNext": {
+        "en": "The local board of health handles no heat and no hot water complaints in New Jersey.",
+        "es": "En Nueva Jersey, la junta de salud local atiende las quejas por falta de calefacción o de agua caliente.",
+        "zh-Hans": "在新泽西州，地方卫生委员会负责处理没有暖气和没有热水的投诉。"
+      },
+      "verified": true,
+      "lastVerified": "2026-12-09",
+      "placeholder": "boardOfHealth"
+    },
+    {
+      "id": "local-code-enforcement",
+      "agency": "Your town's code enforcement office",
+      "submitType": "phone",
+      "languages": [
+        "en"
+      ],
+      "prepare": [
+        {
+          "en": "Your address and apartment number",
+          "es": "Su dirección y número de apartamento",
+          "zh-Hans": "您的地址和门牌号"
+        },
+        {
+          "en": "What is broken and when it started",
+          "es": "Qué está roto y desde cuándo",
+          "zh-Hans": "哪里坏了，从什么时候开始"
+        },
+        {
+          "en": "The date you told your landlord in writing, and a copy of the letter",
+          "es": "La fecha en que le avisó por escrito al dueño y una copia de la carta",
+          "zh-Hans": "您书面通知房东的日期和信件副本"
+        },
+        {
+          "en": "Photos of the problem",
+          "es": "Fotos del problema",
+          "zh-Hans": "问题的照片"
+        }
+      ],
+      "whatNext": {
+        "en": "In New Jersey, buildings with 1 or 2 units are inspected by the town, not the state.",
+        "es": "En Nueva Jersey, los edificios de 1 o 2 unidades los inspecciona el municipio, no el estado.",
+        "zh-Hans": "在新泽西州，1至2户的建筑由所在城镇而非州政府检查。"
+      },
+      "verified": true,
+      "lastVerified": "2026-12-09",
+      "placeholder": "codeEnforcement"
+    },
+    {
+      "id": "jersey-city-code-compliance",
+      "agency": "Jersey City Office of Code Compliance (Resident Response Center)",
+      "submitType": "phone",
+      "languages": [
+        "en"
+      ],
+      "prepare": [
+        {
+          "en": "Your address and apartment number",
+          "es": "Su dirección y número de apartamento",
+          "zh-Hans": "您的地址和门牌号"
+        },
+        {
+          "en": "What is broken and when it started",
+          "es": "Qué está roto y desde cuándo",
+          "zh-Hans": "哪里坏了，从什么时候开始"
+        },
+        {
+          "en": "The date you told your landlord in writing, and a copy of the letter",
+          "es": "La fecha en que le avisó por escrito al dueño y una copia de la carta",
+          "zh-Hans": "您书面通知房东的日期和信件副本"
+        },
+        {
+          "en": "Photos of the problem",
+          "es": "Fotos del problema",
+          "zh-Hans": "问题的照片"
+        }
+      ],
+      "whatNext": {
+        "en": "Jersey City's Office of Code Compliance inspects housing code complaints. You can also report online through SeeClickFix. Save your request number.",
+        "es": "La Oficina de Cumplimiento de Códigos de Jersey City inspecciona las quejas del código de vivienda. También puede reportar en línea por SeeClickFix. Guarde su número de solicitud.",
+        "zh-Hans": "泽西市法规合规办公室负责检查住房法规投诉。您也可以通过SeeClickFix在线报告。请保存您的请求编号。"
+      },
+      "verified": true,
+      "lastVerified": "2026-12-09",
+      "phone": "201-547-4900"
+    },
+    {
+      "id": "town-hall-generic",
+      "agency": "Your town hall",
+      "submitType": "phone",
+      "languages": [
+        "en"
+      ],
+      "prepare": [
+        {
+          "en": "Your address and apartment number",
+          "es": "Su dirección y número de apartamento",
+          "zh-Hans": "您的地址和门牌号"
+        },
+        {
+          "en": "What is broken and when it started",
+          "es": "Qué está roto y desde cuándo",
+          "zh-Hans": "哪里坏了，从什么时候开始"
+        },
+        {
+          "en": "The date you told your landlord in writing, and a copy of the letter",
+          "es": "La fecha en que le avisó por escrito al dueño y una copia de la carta",
+          "zh-Hans": "您书面通知房东的日期和信件副本"
+        }
+      ],
+      "whatNext": {
+        "en": "We don't have your town's housing office yet. Call your town hall, say you have a repair complaint about a rental, and ask which office inspects it.",
+        "es": "Aún no tenemos la oficina de vivienda de su municipio. Llame al ayuntamiento, diga que tiene una queja de reparación de una vivienda alquilada y pregunte qué oficina la inspecciona.",
+        "zh-Hans": "我们还没有您所在城镇的住房办公室信息。请致电市政厅，说明您有出租房屋的维修投诉，并询问由哪个部门负责检查。"
+      },
+      "verified": true,
+      "lastVerified": "2026-12-09"
+    }
+  ],
+  "routingRules": [
+    {
+      "jurisdiction": "us-ny-nyc",
+      "issues": "*",
+      "conditions": {
+        "subsidy": [
+          "none",
+          "section8",
+          "hud"
+        ]
+      },
+      "channel": "nyc-311-hpd",
+      "step": "file",
+      "priority": 1
+    },
+    {
+      "jurisdiction": "us-ny-nyc",
+      "issues": "*",
+      "conditions": {
+        "subsidy": [
+          "none",
+          "section8",
+          "hud"
+        ]
+      },
+      "channel": "nyc-311-phone",
+      "step": "file",
+      "priority": 2
+    },
+    {
+      "jurisdiction": "us-ny-nyc",
+      "issues": "*",
+      "conditions": {
+        "subsidy": "nycha"
+      },
+      "channel": "nycha",
+      "step": "file",
+      "priority": 0
+    },
+    {
+      "jurisdiction": "us-nj",
+      "issues": [
+        "heat",
+        "hot_water"
+      ],
+      "conditions": {},
+      "channel": "local-board-of-health",
+      "step": "file",
+      "priority": 1
+    },
+    {
+      "jurisdiction": "us-nj",
+      "issues": "*",
+      "conditions": {
+        "minUnits": 3
+      },
+      "channel": "nj-dca-bhi",
+      "step": "file",
+      "priority": 2
+    },
+    {
+      "jurisdiction": "us-nj",
+      "issues": "*",
+      "conditions": {
+        "minUnits": 3
+      },
+      "channel": "nj-dca-bhi-phone",
+      "step": "file",
+      "priority": 3
+    },
+    {
+      "jurisdiction": "us-nj",
+      "issues": "*",
+      "conditions": {
+        "maxUnits": 2
+      },
+      "channel": "local-code-enforcement",
+      "step": "file",
+      "priority": 2
+    },
+    {
+      "jurisdiction": "us-nj",
+      "issues": "*",
+      "conditions": {
+        "subsidy": "hud"
+      },
+      "channel": "hud-nj-office",
+      "step": "file",
+      "priority": 0
+    }
+  ],
+  "deadlineRules": [
+    {
+      "jurisdiction": "world",
+      "issues": "*",
+      "conditions": {
+        "emergency": true
+      },
+      "duration": 24,
+      "unit": "hours",
+      "clockStarts": "notice_sent",
+      "source": null,
+      "lastVerified": "2026-12-09",
+      "fallback": true
+    },
+    {
+      "jurisdiction": "world",
+      "issues": "*",
+      "conditions": {
+        "emergency": false
+      },
+      "duration": 14,
+      "unit": "calendar_days",
+      "clockStarts": "notice_sent",
+      "source": null,
+      "lastVerified": "2026-12-09",
+      "fallback": true
+    }
+  ],
+  "localOffices": {
+    "us-nj-jersey-city": {
+      "codeEnforcement": "jersey-city-code-compliance"
+    }
+  },
+  "seasons": {
+    "heat": {
+      "us-ny-nyc": {
+        "start": "10-01",
+        "end": "05-31"
+      },
+      "us-nj": {
+        "start": "10-01",
+        "end": "05-01"
+      },
+      "world": {
+        "start": "10-01",
+        "end": "05-31"
+      }
+    }
+  }
+}
