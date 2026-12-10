@@ -1,0 +1,58 @@
+import { Stack } from "expo-router";
+import * as SplashScreen from "expo-splash-screen";
+import { StatusBar } from "expo-status-bar";
+import { useEffect, useState } from "react";
+import { I18nextProvider, useTranslation } from "react-i18next";
+
+import { i18n, initLocalization } from "@/shared/localization";
+import { colors } from "@/shared/theme";
+
+SplashScreen.preventAutoHideAsync();
+
+function RootNavigator() {
+  const { t } = useTranslation();
+
+  return (
+    <>
+      <StatusBar style="dark" />
+      <Stack
+        screenOptions={{
+          headerTintColor: colors.ink,
+          headerShadowVisible: false,
+          headerStyle: { backgroundColor: colors.background },
+          contentStyle: { backgroundColor: colors.background },
+        }}
+      >
+        <Stack.Screen name="index" options={{ headerShown: false }} />
+        <Stack.Screen
+          name="settings/language"
+          options={{ title: t("language.title"), presentation: "modal" }}
+        />
+        <Stack.Screen name="intake/address" options={{ title: t("home.start") }} />
+      </Stack>
+    </>
+  );
+}
+
+export default function RootLayout() {
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    initLocalization()
+      .catch(() => undefined)
+      .finally(() => {
+        setReady(true);
+        void SplashScreen.hideAsync();
+      });
+  }, []);
+
+  if (!ready) {
+    return null;
+  }
+
+  return (
+    <I18nextProvider i18n={i18n}>
+      <RootNavigator />
+    </I18nextProvider>
+  );
+}

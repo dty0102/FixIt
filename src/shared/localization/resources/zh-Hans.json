@@ -1,0 +1,23 @@
+{
+  "common": {
+    "appName": "Repair Help",
+    "comingSoon": "即将推出",
+    "notLegalAdvice": "本应用帮助您整理信息，不构成法律建议。"
+  },
+  "home": {
+    "title": "让房东修好问题",
+    "subtitle": "告诉我们您的地址和需要维修的问题。我们会帮您写信给房东；如果仍未修好，再告诉您去哪里投诉。",
+    "start": "开始维修申请",
+    "startHint": "打开维修问题",
+    "casesTitle": "您的案件",
+    "noCases": "还没有保存的案件。案件只保存在这部手机上。",
+    "changeLanguage": "更改语言"
+  },
+  "language": {
+    "title": "选择语言",
+    "done": "完成"
+  },
+  "intake": {
+    "placeholder": "维修问题页面正在开发中，请在下次更新后查看。"
+  }
+}

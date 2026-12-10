@@ -1,0 +1,23 @@
+{
+  "common": {
+    "appName": "Repair Help",
+    "comingSoon": "Próximamente",
+    "notLegalAdvice": "Esta aplicación le ayuda a organizarse. No es asesoría legal."
+  },
+  "home": {
+    "title": "Consiga una reparación",
+    "subtitle": "Díganos su dirección y qué está roto. Le escribiremos al dueño y le mostraremos dónde presentar una queja si no se arregla.",
+    "start": "Iniciar una solicitud de reparación",
+    "startHint": "Abre las preguntas sobre la reparación",
+    "casesTitle": "Sus casos",
+    "noCases": "Aún no hay casos guardados. Sus casos se guardan solo en este teléfono.",
+    "changeLanguage": "Cambiar idioma"
+  },
+  "language": {
+    "title": "Elija su idioma",
+    "done": "Listo"
+  },
+  "intake": {
+    "placeholder": "Las preguntas sobre la reparación están en construcción. Vuelva en la próxima actualización."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "common": {
+    "appName": "Repair Help",
+    "comingSoon": "Coming soon",
+    "notLegalAdvice": "This app helps you get organized. It is not legal advice."
+  },
+  "home": {
+    "title": "Get a repair fixed",
+    "subtitle": "Tell us your address and what's broken. We'll write to your landlord and show you where to file if it isn't fixed.",
+    "start": "Start a repair request",
+    "startHint": "Opens the repair questions",
+    "casesTitle": "Your cases",
+    "noCases": "No saved cases yet. Your cases are stored only on this phone.",
+    "changeLanguage": "Change language"
+  },
+  "language": {
+    "title": "Choose your language",
+    "done": "Done"
+  },
+  "intake": {
+    "placeholder": "The repair questions are being built. Check back in the next update."
+  }
+}
