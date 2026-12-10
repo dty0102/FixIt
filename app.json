@@ -47,7 +47,9 @@
           "cameraPermission": "Repair Help lets you take photos of the repair problem. Photos stay on your phone unless you send them.",
           "microphonePermission": false
         }
-      ]
+      ],
+      "expo-mail-composer",
+      "expo-sharing"
     ],
     "experiments": {
       "typedRoutes": true,

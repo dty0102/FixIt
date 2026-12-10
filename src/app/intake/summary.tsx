@@ -7,7 +7,7 @@ import { ChannelCard } from "@/features/handoff/components/ChannelCard";
 import { ScreenTitle } from "@/features/intake/components/ScreenTitle";
 import { useIntake } from "@/features/intake/IntakeProvider";
 import { issueIcon } from "@/features/intake/issueIcons";
-import { summarizeIntake, urgentIssues } from "@/features/intake/logic";
+import { fromIsoDate, summarizeIntake, urgentIssues } from "@/features/intake/logic";
 import { localize } from "@/features/routing";
 import { useRules } from "@/features/rules/RulesProvider";
 import { AppButton } from "@/shared/components/AppButton";
@@ -18,7 +18,7 @@ import { colors } from "@/shared/theme";
 
 /**
  * End of intake: where to file and the landlord's deadline.
- * Milestone 4 replaces the footer with "Write the letter"; milestone 5 saves the case.
+ * With no written notice yet, the next step is the letter; milestone 5 saves the case.
  */
 export default function SummaryScreen() {
   const { t, i18n } = useTranslation();
@@ -42,7 +42,14 @@ export default function SummaryScreen() {
     <Screen
       scroll
       withHeader
-      footer={<AppButton label={t("summary.home")} variant="secondary" onPress={() => router.dismissTo("/")} />}
+      footer={
+        <>
+          {summary.nextStep === "letter" ? (
+            <AppButton label={t("summary.writeLetter")} onPress={() => router.push("/intake/letter")} />
+          ) : null}
+          <AppButton label={t("summary.home")} variant="secondary" onPress={() => router.dismissTo("/")} />
+        </>
+      }
     >
       <ScreenTitle
         title={t("summary.title")}
@@ -108,8 +115,14 @@ export default function SummaryScreen() {
         <Text style={styles.heading} accessibilityRole="header">
           {t("summary.nextTitle")}
         </Text>
+        {draft.letter.sent && draft.landlord.noticeDate ? (
+          <Text style={[styles.text, styles.done]}>
+            ✓ {t("summary.letterSent", { date: formatDate(fromIsoDate(draft.landlord.noticeDate), lang) })}
+          </Text>
+        ) : null}
+        {draft.letter.sent && draft.letter.noProof ? <InfoBox tone="warning">{t("summary.letterNoProof")}</InfoBox> : null}
         <Text style={styles.text}>{t(`summary.next_${summary.nextStep}`)}</Text>
-        <Text style={styles.muted}>{t("summary.comingSoon")}</Text>
+        {summary.nextStep !== "letter" ? <Text style={styles.muted}>{t("summary.comingSoon")}</Text> : null}
       </View>
 
       <Text style={styles.disclaimer}>{t("common.notLegalAdvice")}</Text>
@@ -137,6 +150,10 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 23,
     color: colors.ink,
+  },
+  done: {
+    color: colors.success,
+    fontWeight: "600",
   },
   urgent: {
     color: colors.danger,

@@ -138,16 +138,19 @@ Non-emergency issues that are still urgent (no heat in winter, no water, sparkin
 | `/intake/issues` | 3 · What's wrong? | Multi-select grid, one follow-up per category, optional photos and description |
 | `/intake/emergency` | 4 · Is it an emergency? | Gas or fire → `/emergency` |
 | `/intake/landlord` | 5 · Have you told your landlord? | Three answers; date picker for "in writing" |
-| `/intake/summary` | Your plan | Where to file, the landlord's deadline (if already told in writing) and the next step. The next step becomes the letter (M4) or saving the case (M5) |
+| `/intake/summary` | Your plan | Where to file, the landlord's deadline (if already told in writing) and the next step. With no written notice, its button opens the letter. After delivery it shows "Letter sent" and the deadline from the delivery date |
 | `/emergency` | Call 911 / utility | Generic advice for now: 911, or the emergency number on the gas bill |
-| `/letter/[caseId]` | Letter preview + edit | Renter and landlord names collected here; choose delivery |
-| `/letter/[caseId]/proof` | Proof of delivery | Photos and date, or "no proof" |
+| `/intake/letter` | Your letter | Renter and landlord details, when the problems started, and a live English preview. Built in `features/letter` from the draft; the deadlines it asks for come from `resolveDeadline` |
+| `/intake/deliver` | Send the letter | Email (mail app with the PDF and photos attached; asks "Did you send it?" when the result is unclear or it fell back to `mailto:`), print (PDF with a "Received by" block via the share sheet), or another way |
+| `/intake/proof?mode=print\|other` | Proof of delivery | Mailed or handed over (print), the date, proof photos, or "I don't have proof" (sets `noProof`) |
 | `/case/[caseId]` | Case detail | Timeline, deadline and its source, "Is it fixed?" |
 | `/file/[caseId]` | 6 · Here's where to file | Primary card plus secondary channels, disclaimer, legal-aid link |
 | `/file/[caseId]/webform` | WebView + copy panel | Never submits; no login storage |
 | `/file/[caseId]/call` | Call script | `tel:` button and a script built from the case |
 
-`intake/_layout.tsx` holds the in-memory `IntakeDraft`. The draft becomes a `Case` only when it's saved, after screen 5 (or after the letter is delivered).
+`intake/_layout.tsx` holds the in-memory `IntakeDraft`, including the letter screens, so the letter is built from the same draft and needs no case ID. The draft becomes a `Case` only when it's saved, after screen 5 (or after the letter is delivered).
+
+Delivering the letter records the same written notice as screen 5's "Yes, in writing": `landlord = {status: "written", noticeDate, method}` with method `email`, `mail`, `hand` or `other`. The deadline then follows §6.2 (mailed letters add `MAIL_DAYS` when the clock starts on receipt).
 
 ---
 

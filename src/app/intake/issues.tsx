@@ -1,7 +1,4 @@
-import { Image } from "expo-image";
-import * as ImagePicker from "expo-image-picker";
 import { useRouter } from "expo-router";
-import { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 
@@ -18,8 +15,8 @@ import {
 import { localize } from "@/features/routing";
 import { useRules } from "@/features/rules/RulesProvider";
 import { AppButton } from "@/shared/components/AppButton";
-import { InfoBox } from "@/shared/components/InfoBox";
 import { OptionGroup } from "@/shared/components/OptionGroup";
+import { PhotoPicker } from "@/shared/components/PhotoPicker";
 import { Screen } from "@/shared/components/Screen";
 import { TextField } from "@/shared/components/TextField";
 import { colors } from "@/shared/theme";
@@ -32,38 +29,11 @@ export default function IssuesScreen() {
   const router = useRouter();
   const { bundle } = useRules();
   const { draft, update } = useIntake();
-  const [cameraDenied, setCameraDenied] = useState(false);
 
   const lang = i18n.language;
   const selectedIds = new Set(draft.issues.map((i) => i.id));
   const complete = isIssuesComplete(bundle, draft);
   const missingAnswers = draft.issues.length > 0 && unansweredFollowUps(bundle, draft.issues).length > 0;
-
-  const addPhotos = (uris: string[]) => update({ photos: [...draft.photos, ...uris].slice(0, MAX_PHOTOS) });
-
-  const takePhoto = async () => {
-    const permission = await ImagePicker.requestCameraPermissionsAsync();
-    if (!permission.granted) {
-      setCameraDenied(true);
-      return;
-    }
-    const result = await ImagePicker.launchCameraAsync({ mediaTypes: ["images"], quality: 0.7 });
-    if (!result.canceled) {
-      addPhotos(result.assets.map((a) => a.uri));
-    }
-  };
-
-  const choosePhotos = async () => {
-    const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ["images"],
-      allowsMultipleSelection: true,
-      selectionLimit: MAX_PHOTOS - draft.photos.length,
-      quality: 0.7,
-    });
-    if (!result.canceled) {
-      addPhotos(result.assets.map((a) => a.uri));
-    }
-  };
 
   const next = () => {
     router.push(callEmergencyServices(bundle, draft) ? "/emergency" : "/intake/emergency");
@@ -136,34 +106,7 @@ export default function IssuesScreen() {
         <Text style={styles.sectionTitle} accessibilityRole="header">
           {t("issues.photosTitle")}
         </Text>
-        {draft.photos.length > 0 ? (
-          <View style={styles.photos}>
-            {draft.photos.map((uri, index) => (
-              <Pressable
-                key={uri}
-                accessibilityRole="button"
-                accessibilityLabel={t("issues.removePhoto", { number: index + 1 })}
-                onPress={() => update({ photos: draft.photos.filter((p) => p !== uri) })}
-              >
-                <Image source={{ uri }} style={styles.photo} contentFit="cover" />
-                <Text style={styles.remove} importantForAccessibility="no">
-                  ✕
-                </Text>
-              </Pressable>
-            ))}
-          </View>
-        ) : null}
-        {draft.photos.length < MAX_PHOTOS ? (
-          <View style={styles.photoButtons}>
-            <View style={styles.flex}>
-              <AppButton label={t("issues.takePhoto")} variant="secondary" onPress={() => void takePhoto()} />
-            </View>
-            <View style={styles.flex}>
-              <AppButton label={t("issues.choosePhoto")} variant="secondary" onPress={() => void choosePhotos()} />
-            </View>
-          </View>
-        ) : null}
-        {cameraDenied ? <InfoBox tone="warning">{t("issues.cameraDenied")}</InfoBox> : null}
+        <PhotoPicker photos={draft.photos} max={MAX_PHOTOS} onChange={(photos) => update({ photos })} />
         <Text style={styles.note}>{t("issues.photosNote")}</Text>
         <TextField
           label={t("issues.descriptionLabel")}
@@ -223,38 +166,6 @@ const styles = StyleSheet.create({
     fontSize: 19,
     fontWeight: "700",
     color: colors.ink,
-  },
-  photos: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 10,
-  },
-  photo: {
-    width: 92,
-    height: 92,
-    borderRadius: 12,
-    backgroundColor: colors.surface,
-  },
-  remove: {
-    position: "absolute",
-    top: 4,
-    right: 4,
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    overflow: "hidden",
-    textAlign: "center",
-    lineHeight: 24,
-    fontSize: 13,
-    color: colors.white,
-    backgroundColor: "rgba(0,0,0,0.6)",
-  },
-  photoButtons: {
-    flexDirection: "row",
-    gap: 10,
-  },
-  flex: {
-    flex: 1,
   },
   note: {
     fontSize: 14,
