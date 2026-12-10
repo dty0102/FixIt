@@ -13,7 +13,8 @@ Expo app that helps renters get repairs made: a letter to the landlord, a saved 
 ## Run
 
 ```bash
-cd apps/repairs
+git clone https://github.com/dty0102/FixIt.git
+cd FixIt
 npm install
 npx expo start
 ```

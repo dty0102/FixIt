@@ -342,7 +342,7 @@ Use the same walk over `deadlineRules` with `{emergency, units, subsidy}`. The `
 ## 10. Project structure and build order
 
 ```
-apps/repairs/                      # separate Expo app in this repo (root tsconfig excludes apps/**)
+FixIt/                             # repository root
   app.json  eas.json  package.json  tsconfig.json
   data/rules/v1.json
   docs/system-design.md            # this document
@@ -365,5 +365,5 @@ Milestones:
 - An address autocomplete provider. Census has no autocomplete; any provider needs a key and is a third party.
 - The NJ per-town office data and the NYCHA channel need verification before launch.
 - The landlord letter wording needs legal review, plus state-specific variants.
-- The app name, bundle ID, icons; and whether this should later move to its own repo.
+- The app name, bundle ID and icons.
 - Expo API names here come from memory because docs.expo.dev was unreachable from this session. They will be checked against the installed SDK 58 type definitions before coding.
